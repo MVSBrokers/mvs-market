@@ -1574,55 +1574,76 @@
   }
  ],
  "bondTransVol": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "rows": [
    {
-    "isin": "LKB01027L154",
-    "maturity": "2027-12-15",
-    "remYears": 1.04931506849315,
-    "amount": 70,
-    "show": true
-   },
-   {
-    "isin": "LKB00428B156",
-    "maturity": "2028-02-15",
-    "remYears": 1.21917808219178,
-    "amount": 46.826,
-    "show": true
-   },
-   {
-    "isin": "LKB01528E016",
-    "maturity": "2028-05-01",
-    "remYears": 1.42739726027397,
-    "amount": 100,
+    "isin": "LKB00827J152",
+    "maturity": "2027-10-15",
+    "remYears": 0.873972602739726,
+    "amount": 60,
     "show": true
    },
    {
     "isin": "LKB00529L150",
     "maturity": "2029-12-15",
-    "remYears": 3.05205479452055,
-    "amount": 46.172,
+    "remYears": 3.04383561643836,
+    "amount": 1316.029,
+    "show": true
+   },
+   {
+    "isin": "LKB01530E152",
+    "maturity": "2030-05-15",
+    "remYears": 3.45753424657534,
+    "amount": 1600,
     "show": true
    },
    {
     "isin": "LKB00530H016",
     "maturity": "2030-08-01",
-    "remYears": 3.67945205479452,
-    "amount": 700,
+    "remYears": 3.67123287671233,
+    "amount": 100,
     "show": true
    },
    {
     "isin": "LKB00730J158",
     "maturity": "2030-10-15",
-    "remYears": 3.88493150684931,
+    "remYears": 3.87671232876712,
+    "amount": 100,
+    "show": true
+   },
+   {
+    "isin": "LKB01031L016",
+    "maturity": "2031-12-01",
+    "remYears": 5.00547945205479,
+    "amount": 200,
+    "show": true
+   },
+   {
+    "isin": "LKB00832L158",
+    "maturity": "2032-12-15",
+    "remYears": 6.04657534246575,
     "amount": 100,
     "show": true
    },
    {
     "isin": "LKB00934F154",
     "maturity": "2034-06-15",
-    "remYears": 7.55342465753425,
+    "remYears": 7.54520547945206,
     "amount": 200,
+    "show": true
+   },
+   {
+    "isin": "LKB01534I155",
+    "maturity": "2034-09-15",
+    "remYears": 7.7972602739726,
+    "amount": 300,
+    "show": true
+   },
+   {
+    "isin": "LKB00934J156",
+    "maturity": "2034-10-15",
+    "remYears": 7.87945205479452,
+    "amount": 3550,
     "show": true
    }
   ]
