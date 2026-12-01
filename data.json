@@ -1575,57 +1575,7 @@
  ],
  "bondTransVol": {
   "date": "2026-11-27",
-  "rows": [
-   {
-    "isin": "LKB01027L154",
-    "maturity": "2027-12-15",
-    "remYears": 1.04931506849315,
-    "amount": 70,
-    "show": true
-   },
-   {
-    "isin": "LKB00428B156",
-    "maturity": "2028-02-15",
-    "remYears": 1.21917808219178,
-    "amount": 46.826,
-    "show": true
-   },
-   {
-    "isin": "LKB01528E016",
-    "maturity": "2028-05-01",
-    "remYears": 1.42739726027397,
-    "amount": 100,
-    "show": true
-   },
-   {
-    "isin": "LKB00529L150",
-    "maturity": "2029-12-15",
-    "remYears": 3.05205479452055,
-    "amount": 46.172,
-    "show": true
-   },
-   {
-    "isin": "LKB00530H016",
-    "maturity": "2030-08-01",
-    "remYears": 3.67945205479452,
-    "amount": 700,
-    "show": true
-   },
-   {
-    "isin": "LKB00730J158",
-    "maturity": "2030-10-15",
-    "remYears": 3.88493150684931,
-    "amount": 100,
-    "show": true
-   },
-   {
-    "isin": "LKB00934F154",
-    "maturity": "2034-06-15",
-    "remYears": 7.55342465753425,
-    "amount": 200,
-    "show": true
-   }
-  ]
+  "rows": []
  },
  "usdlkr": {
   "labels": [
@@ -8366,8 +8316,8 @@
  "newsLink": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260930_Monetary_Policy_Review_No_6_2026_e_1993od.pdf",
  "billAucLink": "https://www.treasury.gov.lk/api/file/2bcd0071-f3ed-47ef-a4f0-501df59afea1",
  "bondAucLink": "",
- "bondTransVolLink": "https://www.treasury.gov.lk/api/file/21f3a0ac-7067-454c-b217-91bb32053bed",
- "bondTransVolLinkDate": "27th November  2026",
+ "bondTransVolLink": "https://www.treasury.gov.lk/api/file/65c958c1-e6ad-4fd7-8381-85f5ba1ec1b1",
+ "bondTransVolLinkDate": "30th November  2026",
  "hidden": {
   "tbills": true
  },
@@ -9357,7 +9307,7 @@
         "12.05/12.2",
         "12.05/12.15",
         "12/12.1",
-        "12/12.15"
+        "12/12.10"
        ]
       },
       {
@@ -9383,7 +9333,7 @@
         "12.35/12.5",
         "12.35/12.5",
         "12.2/12.45",
-        "12.2/12.4"
+        "12.2/12.40"
        ]
       },
       {
