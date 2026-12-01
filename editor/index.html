@@ -664,6 +664,14 @@ const oldBondTransVolLinkDate =
     ? LOADED.bondTransVolLinkDate
     : '';
 
+// Preserve the T-Bond outright transaction volumes uploaded from the CBSL .xls report. That
+// snapshot is NOT part of the Excel workbook (or the workbook's block is older), so a plain
+// re-import — including the auto-watch one — used to overwrite it with the workbook's block, or with nothing.
+const oldBondTransVol =
+  LOADED && LOADED.bondTransVol && Array.isArray(LOADED.bondTransVol.rows) && LOADED.bondTransVol.rows.length
+    ? JSON.parse(JSON.stringify(LOADED.bondTransVol))
+    : null;
+
 const oldHidden =
   LOADED && LOADED.hidden
     ? JSON.parse(JSON.stringify(LOADED.hidden))
@@ -691,6 +699,14 @@ LOADED.billAucLink = oldBillAucLink;
 LOADED.bondAucLink = oldBondAucLink;
 LOADED.bondTransVolLink = oldBondTransVolLink;
 LOADED.bondTransVolLinkDate = oldBondTransVolLinkDate;
+
+// Keep the uploaded/previous transaction volumes unless the workbook carries a strictly NEWER report date.
+if (oldBondTransVol) {
+  const nb = LOADED.bondTransVol;
+  const nbHasRows = !!(nb && Array.isArray(nb.rows) && nb.rows.length);
+  const newer = nbHasRows && nb.date && oldBondTransVol.date && String(nb.date) > String(oldBondTransVol.date);
+  if (!newer) LOADED.bondTransVol = oldBondTransVol;
+}
 
 // Restore hidden settings
 LOADED.hidden = oldHidden;
