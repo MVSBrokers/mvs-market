@@ -2134,7 +2134,7 @@
   }
  },
  "spot": {
-  "open": "332.00/ 333.25",
+  "open": "333.00/ 333.25",
   "close": "332.90/ 333.00",
   "low": "332.85",
   "high": "332.95"
@@ -2884,52 +2884,52 @@
  "fxSummary": [
   {
    "tenor": "SPOT",
-   "volume": 15,
-   "wa": 333.1243
+   "volume": 24.75,
+   "wa": 332.9419
   },
   {
    "tenor": "TOM",
-   "volume": 16,
-   "wa": 333.0984
+   "volume": 9,
+   "wa": 332.8917
   },
   {
    "tenor": "CASH",
-   "volume": 21.25,
-   "wa": 333.0748
+   "volume": 23,
+   "wa": 332.8417
   },
   {
    "tenor": "Sub Total",
-   "volume": 52.25,
+   "volume": 56.75,
    "wa": null
   },
   {
-   "tenor": "S+1",
-   "volume": 1,
-   "wa": 333.12
-  },
-  {
    "tenor": "1W",
-   "volume": 5,
-   "wa": 333.555
+   "volume": 16,
+   "wa": 333.1733
   },
   {
    "tenor": "2W",
-   "volume": 12.5,
-   "wa": 333.7736
+   "volume": 12.75,
+   "wa": 333.4951
   },
   {
    "tenor": "1M",
-   "volume": 15,
-   "wa": 334.6
+   "volume": 12,
+   "wa": 334.2753
+  },
+  {
+   "tenor": "3M",
+   "volume": 2,
+   "wa": 337
   },
   {
    "tenor": "Sub Total (Forwards)",
-   "volume": 33.5,
+   "volume": 42.75,
    "wa": null
   },
   {
    "tenor": "Grand Total",
-   "volume": 85.75,
+   "volume": 99.5,
    "wa": null
   }
  ],
@@ -8443,8 +8443,8 @@
  "newsLink": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260930_Monetary_Policy_Review_No_6_2026_e_1993od.pdf",
  "billAucLink": "https://www.treasury.gov.lk/api/file/2bcd0071-f3ed-47ef-a4f0-501df59afea1",
  "bondAucLink": "",
- "bondTransVolLink": "https://www.treasury.gov.lk/api/file/65c958c1-e6ad-4fd7-8381-85f5ba1ec1b1",
- "bondTransVolLinkDate": "30th November  2026",
+ "bondTransVolLink": "https://www.treasury.gov.lk/api/file/491fe805-05c0-4349-8ee6-988e40fb02fc",
+ "bondTransVolLinkDate": "01st December  2026",
  "hidden": {
   "tbills": true
  },
