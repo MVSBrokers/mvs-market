@@ -1576,76 +1576,104 @@
   }
  ],
  "bondTransVol": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "rows": [
    {
-    "isin": "LKB00827J152",
-    "maturity": "2027-10-15",
-    "remYears": 0.873972602739726,
-    "amount": 60,
+    "isin": "LKB00628A153",
+    "maturity": "2028-01-15",
+    "remYears": 1.12328767123288,
+    "amount": 75,
+    "show": true
+   },
+   {
+    "isin": "LKB01528E016",
+    "maturity": "2028-05-01",
+    "remYears": 1.41643835616438,
+    "amount": 1000,
+    "show": true
+   },
+   {
+    "isin": "LKB00529F152",
+    "maturity": "2029-06-15",
+    "remYears": 2.53972602739726,
+    "amount": 5000,
+    "show": true
+   },
+   {
+    "isin": "LKB00629I154",
+    "maturity": "2029-09-15",
+    "remYears": 2.79178082191781,
+    "amount": 200,
+    "show": true
+   },
+   {
+    "isin": "LKB00529J154",
+    "maturity": "2029-10-15",
+    "remYears": 2.87397260273973,
+    "amount": 100,
     "show": true
    },
    {
     "isin": "LKB00529L150",
     "maturity": "2029-12-15",
-    "remYears": 3.04383561643836,
-    "amount": 1316.029,
+    "remYears": 3.04109589041096,
+    "amount": 91.443,
     "show": true
    },
    {
-    "isin": "LKB01530E152",
-    "maturity": "2030-05-15",
-    "remYears": 3.45753424657534,
-    "amount": 1600,
+    "isin": "LKB00530G018",
+    "maturity": "2030-07-01",
+    "remYears": 3.58356164383562,
+    "amount": 10000,
     "show": true
    },
    {
     "isin": "LKB00530H016",
     "maturity": "2030-08-01",
-    "remYears": 3.67123287671233,
-    "amount": 100,
+    "remYears": 3.66849315068493,
+    "amount": 600,
     "show": true
    },
    {
     "isin": "LKB00730J158",
     "maturity": "2030-10-15",
-    "remYears": 3.87671232876712,
-    "amount": 100,
+    "remYears": 3.87397260273973,
+    "amount": 400,
     "show": true
    },
    {
-    "isin": "LKB01031L016",
-    "maturity": "2031-12-01",
-    "remYears": 5.00547945205479,
-    "amount": 200,
+    "isin": "LKB00531B017",
+    "maturity": "2031-02-01",
+    "remYears": 4.17260273972603,
+    "amount": 76.566,
+    "show": true
+   },
+   {
+    "isin": "LKB02032J017",
+    "maturity": "2032-10-01",
+    "remYears": 5.83835616438356,
+    "amount": 250,
     "show": true
    },
    {
     "isin": "LKB00832L158",
     "maturity": "2032-12-15",
-    "remYears": 6.04657534246575,
+    "remYears": 6.04383561643836,
     "amount": 100,
     "show": true
    },
    {
-    "isin": "LKB00934F154",
-    "maturity": "2034-06-15",
-    "remYears": 7.54520547945206,
-    "amount": 200,
-    "show": true
-   },
-   {
-    "isin": "LKB01534I155",
-    "maturity": "2034-09-15",
-    "remYears": 7.7972602739726,
-    "amount": 300,
+    "isin": "LKB02033F013",
+    "maturity": "2033-06-01",
+    "remYears": 6.5041095890411,
+    "amount": 550,
     "show": true
    },
    {
     "isin": "LKB00934J156",
     "maturity": "2034-10-15",
-    "remYears": 7.87945205479452,
-    "amount": 3550,
+    "remYears": 7.87671232876712,
+    "amount": 250,
     "show": true
    }
   ]
@@ -11127,7 +11155,7 @@
      "close": "332.90/ 333.00"
     },
     "spot": {
-     "open": "332.00/ 333.25",
+     "open": "333.00/ 333.25",
      "close": "332.90/ 333.00",
      "low": "332.85",
      "high": "332.95"
