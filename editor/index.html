@@ -1550,9 +1550,57 @@ function parseWorkbook(wb,XLSX){
       const r=mm[i]||[];
       for(let j=1;j<r.length;j++){if(r[j]!=null&&/liquidity/i.test(String(r[j]))&&r[j-1]!=null&&/^date/i.test(String(r[j-1]).trim())){liqValCol=j;liqDateCol=j-1;break;}}
     }
-    let L=[],V=[];
-    if(liqValCol>=0&&liqDateCol>=0){for(let i=2;i<mm.length;i++)if(mm[i][liqDateCol]!=null&&mm[i][liqValCol]!=null){L.push(lbl(mm[i][liqDateCol]));V.push(num(mm[i][liqValCol]));}}
+    // "Liquidity" column = overnight liquidity (values); the column immediately to its right, headed
+    // "Net Liquidity" (or "Total"), = total net liquidity (net). The dashboard draws overnight as blue bars,
+    // (net - overnight) as gold on top, and net as the line.
+    let netCol=-1;
+    if(liqValCol>=0){for(let i=0;i<Math.min(mm.length,4);i++){const h=(mm[i]||[])[liqValCol+1];if(h!=null&&/net|total/i.test(String(h))){netCol=liqValCol+1;break;}}}
+    let L=[],V=[],N=[],T=[],TD=[];
+    // day (local midnight, ms) of an Excel date cell / ISO string — used to compare liquidity dates with repo dates
+    const dOf=v=>{if(v==null||v==='')return null;let dt=xlDate(v);if(!dt&&typeof v==='string'){const m=v.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)dt=new Date(+m[1],+m[2]-1,+m[3]);}return dt?new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime():null;};
+    if(liqValCol>=0&&liqDateCol>=0){for(let i=2;i<mm.length;i++)if(mm[i][liqDateCol]!=null&&mm[i][liqValCol]!=null){L.push(lbl(mm[i][liqDateCol]));V.push(num(mm[i][liqValCol]));N.push(netCol>=0?num(mm[i][netCol]):null);T.push(tOf(mm[i][liqDateCol]));TD.push(dOf(mm[i][liqDateCol]));}}
+    if(T.length&&!T.some(t=>t==null)){const ix=T.map((t,i)=>i).sort((a,b)=>T[a]-T[b]||a-b);L=ix.map(i=>L[i]);V=ix.map(i=>V[i]);N=ix.map(i=>N[i]);TD=ix.map(i=>TD[i]);}   // oldest -> newest, even if rows were pasted out of order
+    // ── Term repo rows (CBSL repo auction table, pasted anywhere in the workbook) ──
+    // Header row containing: Auction Type | … Date of Settlement | Date of Maturity | … Amt. Accepted …
+    // Net market liquidity = overnight Liquidity + term repo (Short/Long Term Repo, accepted amount) that has
+    // settled and not yet matured:  Settlement <= day < Maturity.
+    let TERM=[];
+    {const terms=[];let minAuc=null;
+     // Money-market sheet first; the table is read from the FIRST sheet that has it (never summed twice if another sheet mirrors it).
+     const _mmName=find('moneymorket');
+     const _order=(wb.SheetNames||[]).slice().sort((x,y)=>(y===_mmName)-(x===_mmName));
+     for(const sn of _order){
+       if(terms.length)break;
+       const rows=S(sn);let h=-1,cT=-1,cS=-1,cM=-1,cA=-1,cD=-1;
+       for(let i=0;i<Math.min(rows.length,600)&&h<0;i++){const r=rows[i]||[];let a=-1,s2=-1,m2=-1,ac=-1,ad=-1;
+         for(let j=0;j<r.length;j++){const t=r[j]==null?'':String(r[j]).trim();
+           if(a<0&&/^auction\s*type$/i.test(t))a=j;else if(/date\s*of\s*settle/i.test(t))s2=j;else if(/date\s*of\s*matur/i.test(t))m2=j;else if(/amt\.?\s*accepted/i.test(t))ac=j;else if(/date\s*of\s*auction/i.test(t))ad=j;}
+         // Pasted headers are sometimes mangled ("Auction Type2" … "Auction Type6" instead of Amt. Offered / Date of
+         // Auction / Settlement / Maturity / Bids). The CBSL table layout is fixed, so fall back to position:
+         // Type | Offered | Auction | Settlement | Maturity | Bids | Accepted | Min | Max | W.A.
+         if(a>=0&&ac>=0&&(s2<0||m2<0)&&ac-a===6){s2=a+3;m2=a+4;ad=a+2;}
+         if(a>=0&&s2>=0&&m2>=0&&ac>=0){h=i;cT=a;cS=s2;cM=m2;cA=ac;cD=ad;}}
+       if(h<0)continue;
+       for(let i=h+1;i<rows.length;i++){const r=rows[i]||[];if(r[cT]==null||String(r[cT]).trim()==='')continue;
+         const typ=String(r[cT]).trim(),amt=num(r[cA]),st=dOf(r[cS]),mt=dOf(r[cM]),au=cD>=0?dOf(r[cD]):null;
+         if(au!=null&&(minAuc==null||au<minAuc))minAuc=au;
+         if(!/overnight/i.test(typ)&&amt!=null&&amt>0&&st!=null&&mt!=null&&mt>st)terms.push({s:st,m:mt,amt});}
+     }
+     if(terms.length&&TD.length&&!TD.some(t=>t==null)){
+       const maxTen=Math.max(...terms.map(r=>Math.round((r.m-r.s)/864e5)));
+       // Only compute from the day the table fully covers: repos auctioned before the first row of the table
+       // could still be outstanding for up to the longest tenor, so earlier days stay blank (not understated).
+       const start=minAuc!=null?minAuc+(maxTen+3)*864e5:-Infinity;
+       TERM=TD.map(t=>t<start?null:+terms.reduce((a,r)=>a+(r.s<=t&&t<r.m?r.amt:0),0).toFixed(2));
+       if(!TERM.some(x=>x!=null)&&minAuc!=null){   // table found, but it doesn't reach back far enough for any liquidity date yet
+         const f=ms=>{const d=new Date(ms);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();};
+         const msg='Repo auction rows start '+f(minAuc)+', and term repos run up to '+maxTen+' days, so Net Liquidity can only be calculated from '+f(start)+'. Paste the earlier repo auction rows into the same table to show it sooner (the start moves back as far as the rows go).';
+         try{setTimeout(()=>showToast('Net Liquidity not calculated yet','err',msg),800);}catch(_){}
+       }
+       N=N.map((n,i)=>(n!=null)?n:(TERM[i]==null||V[i]==null)?null:+(V[i]+TERM[i]).toFixed(2));
+     }}
     o.liquidity={labels:L,values:V,current:V.length?V[V.length-1]:null,previous:V.length>1?V[V.length-2]:null};
+    if(N.some(n=>n!=null)){o.liquidity.net=N;if(TERM.some(x=>x!=null))o.liquidity.term=TERM;}
     // Repo / Reverse Repo Auction (Overnight): Date | Repo Offered | Reverse Repo Offered | Received | Accepted | Min Rate | Max Rate | W.A. Yield
     const lblY=d=>{const dt=xlDate(d);if(dt)return dt.getDate()+" "+MON[dt.getMonth()]+" "+dt.getFullYear();return d==null?"":String(d).trim();};
     o.repoOvernight=[];
