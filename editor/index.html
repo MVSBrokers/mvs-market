@@ -179,7 +179,6 @@ const SECTIONS=[
  {id:'results',title:'Latest Results (free-text market announcements)',keys:['marketNews','newsLink'],group:'General'},
  {id:'mmrates',title:'Money Market & Repo Rates',keys:['callMarket','repoMarket'],group:'Money Market'},
  {id:'windows',title:'Standing Facilities (SDF / SLF)',keys:['windows'],group:'Money Market'},
- {id:'netliquidity',title:'Net Market Liquidity',keys:['netOutstandingLT','netMarketLiquidity'],group:'Money Market'},
  {id:'opr',title:'Policy Rate (OPR) History',keys:['opr'],group:'Money Market'},
  {id:'liquidity',title:'Market Liquidity',keys:['liquidity'],group:'Money Market'},
  {id:'repoOvernight',title:'Repo / Reverse Repo Auction (Overnight)',keys:['repoOvernight'],group:'Money Market'},
@@ -1434,10 +1433,13 @@ function analyzeFreshness(wb,XLSX,nowOverride){
   daily('Standing Facilities (SDF/SLF)','SL',mmLiqDate,'windows');
   // Repo Overnight / OMO auctions each have their own date column, found the same way the
   // real import locates their header row (position shifts as the sheet grows).
-  {const hdrIdx=mm.findIndex(r=>r&&r.some(c=>c!=null&&/repo\s*\/\s*reverse\s*repo\s*auction/i.test(String(c))));
-   daily('Repo / Reverse Repo Auction (Overnight)','SL',hdrIdx>=0?latestDate(mm,0,hdrIdx+1):null,'repoOvernight');}
-  {const hdrIdx=mm.findIndex(r=>r&&r.some(c=>c!=null&&/OMO.*Term\s*Repo/i.test(String(c))));
-   daily('OMO - Term Repo / Reverse Repo Transactions','SL',hdrIdx>=0?latestDate(mm,0,hdrIdx+1):null,'repoOMO');}
+  {const th=mm.findIndex(r=>r&&r.some(c=>c!=null&&/^auction\s*type$/i.test(String(c).trim())));
+   let tc=-1;if(th>=0)tc=mm[th].findIndex(c=>c!=null&&/^auction\s*type$/i.test(String(c).trim()));
+   const tLatest=tc>=0?latestDate(mm,tc+2,th+1):null;   // repo auction table: Auction Date = 2 columns right of Auction Type
+   const hdrIdx=mm.findIndex(r=>r&&r.some(c=>c!=null&&/repo\s*\/\s*reverse\s*repo\s*auction/i.test(String(c))));
+   daily('Repo / Reverse Repo Auction (Overnight)','SL',tLatest||(hdrIdx>=0?latestDate(mm,0,hdrIdx+1):null),'repoOvernight');
+   const h2=mm.findIndex(r=>r&&r.some(c=>c!=null&&/OMO.*Term\s*Repo/i.test(String(c))));
+   daily('OMO - Term Repo / Reverse Repo Transactions','SL',tLatest||(h2>=0?latestDate(mm,0,h2+1):null),'repoOMO');}
   const fx=S(find('fx')||'');const usdlkrDate=latestDate(fx,0);daily('USD/LKR & FX Spot','SL',usdlkrDate,'usdlkr');
   // FX Swaps / Spot Overview / Cross-Currency Rates are single-row lookups on the same FX sheet
   // with no date column of their own — they move with the day's USD/LKR rate.
@@ -1564,13 +1566,13 @@ function parseWorkbook(wb,XLSX){
     // Header row containing: Auction Type | … Date of Settlement | Date of Maturity | … Amt. Accepted …
     // Net market liquidity = overnight Liquidity + term repo (Short/Long Term Repo, accepted amount) that has
     // settled and not yet matured:  Settlement <= day < Maturity.
-    let TERM=[];
+    let TERM=[];const REPOROWS=[];
     {const terms=[];let minAuc=null;
      // Money-market sheet first; the table is read from the FIRST sheet that has it (never summed twice if another sheet mirrors it).
      const _mmName=find('moneymorket');
      const _order=(wb.SheetNames||[]).slice().sort((x,y)=>(y===_mmName)-(x===_mmName));
      for(const sn of _order){
-       if(terms.length)break;
+       if(terms.length||REPOROWS.length)break;
        const rows=S(sn);let h=-1,cT=-1,cS=-1,cM=-1,cA=-1,cD=-1;
        for(let i=0;i<Math.min(rows.length,600)&&h<0;i++){const r=rows[i]||[];let a=-1,s2=-1,m2=-1,ac=-1,ad=-1;
          for(let j=0;j<r.length;j++){const t=r[j]==null?'':String(r[j]).trim();
@@ -1584,13 +1586,14 @@ function parseWorkbook(wb,XLSX){
        for(let i=h+1;i<rows.length;i++){const r=rows[i]||[];if(r[cT]==null||String(r[cT]).trim()==='')continue;
          const typ=String(r[cT]).trim(),amt=num(r[cA]),st=dOf(r[cS]),mt=dOf(r[cM]),au=cD>=0?dOf(r[cD]):null;
          if(au!=null&&(minAuc==null||au<minAuc))minAuc=au;
+         if(au!=null)REPOROWS.push({typ,au,st,mt,off:num(r[cT+1]),rec:num(r[cA-1]),acc:amt,min:num(r[cA+1]),max:num(r[cA+2]),wa:num(r[cA+3])});
          if(!/overnight/i.test(typ)&&amt!=null&&amt>0&&st!=null&&mt!=null&&mt>st)terms.push({s:st,m:mt,amt});}
      }
      if(terms.length&&TD.length&&!TD.some(t=>t==null)){
        const maxTen=Math.max(...terms.map(r=>Math.round((r.m-r.s)/864e5)));
        // Only compute from the day the table fully covers: repos auctioned before the first row of the table
        // could still be outstanding for up to the longest tenor, so earlier days stay blank (not understated).
-       const start=minAuc!=null?minAuc+(maxTen+3)*864e5:-Infinity;
+       const start=-Infinity;   // dates before the table's first auction: assume no term repo outstanding (Net = O/N)
        TERM=TD.map(t=>t<start?null:+terms.reduce((a,r)=>a+(r.s<=t&&t<r.m?r.amt:0),0).toFixed(2));
        if(!TERM.some(x=>x!=null)&&minAuc!=null){   // table found, but it doesn't reach back far enough for any liquidity date yet
          const f=ms=>{const d=new Date(ms);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();};
@@ -1625,6 +1628,12 @@ function parseWorkbook(wb,XLSX){
          }
        }
      }}
+    // Repo Auctions panel: filled from the same repo auction table (latest auction date) instead of the separate blocks above.
+    if(REPOROWS.length){
+      const D=Math.max(...REPOROWS.map(r=>r.au)),sameD=r=>r.au===D;
+      o.repoOvernight=REPOROWS.filter(r=>sameD(r)&&/overnight/i.test(r.typ)).map(r=>({date:lblY(new Date(r.au)),repoOffered:r.off,reverseRepoOffered:null,received:r.rec,accepted:r.acc,minRate:r.min,maxRate:r.max,waYield:r.wa,show:true}));
+      o.repoOMO=REPOROWS.filter(r=>sameD(r)&&!/overnight/i.test(r.typ)).map(r=>({auction:lblY(new Date(r.au)),settlement:lblY(new Date(r.st)),repoOffered:r.off,reverseOffered:null,received:r.rec,accepted:r.acc,minRate:r.min,maxRate:r.max,waYield:r.wa,maturity:lblY(new Date(r.mt)),tenure:(r.st!=null&&r.mt!=null)?Math.round((r.mt-r.st)/864e5):null,show:true}));
+    }
   }
   const fi=S(find('fixedincome')||'');
   if(fi.length){
