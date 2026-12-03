@@ -400,7 +400,7 @@ canvas{max-width:100%!important}
   <!-- MONEY MARKET HEADER -->
   
   <div class="grid-2x2">
-    <div class="panel"><div class="panel-title pt-row" data-sec="liquidity"><span>Market Liquidity (Rs.Bn)</span><span class="mini-gran"><button class="mg-btn" onclick="setChartGran('liq',7,this)" title="Last 7 working days">W</button><button class="mg-btn" onclick="setChartGran('liq',30,this)" title="Last 30 data points">M</button><button class="mg-btn active" onclick="setChartGran('liq','all',this)" title="Full year (all data)">Y</button></span></div><canvas id="liqChart" style="max-height:200px"></canvas><div class="chart-stat-bar" id="liqStat"></div><div class="mini-tbl" id="liqTbl"></div>
+    <div class="panel"><div class="panel-title pt-row" data-sec="liquidity"><span>Market Liquidity (Rs.Bn)</span><span class="mini-gran"><button class="mg-btn" onclick="setChartGran('liq',7,this)" title="Last 7 working days">W</button><button class="mg-btn" onclick="setChartGran('liq',30,this)" title="Last 30 data points">M</button><button class="mg-btn active" onclick="setChartGran('liq','all',this)" title="Full year (all data)">Y</button></span></div><canvas id="liqChart" style="height:260px;max-height:260px"></canvas><div class="chart-stat-bar" id="liqStat"></div><div class="mini-tbl" id="liqTbl"></div>
       <div class="cmp-card" style="margin-top:10px">
         <div class="cmp-col"><div class="cmp-label">Net Outstanding Long Term</div><div class="cmp-value" id="netLtVal">—<span class="cmp-unit">Bn</span></div></div>
         <div class="cmp-col"><div class="cmp-label">Net Market Liquidity</div><div class="cmp-value" style="color:#c8a84b" id="netMktLiqVal">—<span class="cmp-unit">Bn</span></div></div>
@@ -2525,10 +2525,59 @@ function buildCharts(d){
   const gc="rgba(26,48,80,.5)",tc="#7fa3c8",tf={size:10};
   const xt={color:tc,font:{size:8},autoSkip:true,maxTicksLimit:12,maxRotation:0};
   destroyChart("liq");
-  const liqAg=aggregateIdx(d.liquidity?.labels||[],GRANS.liq);
-  charts.liq=new Chart(document.getElementById("liqChart"),{type:"line",data:{labels:liqAg.labels,datasets:[{label:"Rs.Bn",data:pick(d.liquidity?.values||[],liqAg.idx),borderColor:"#c8a84b",backgroundColor:"rgba(200,168,75,0.2)",tension:0.35,pointRadius:0,pointHoverRadius:5,borderWidth:2,fill:true}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false}},scales:{y:{ticks:{color:tc,font:tf},grid:{color:gc}},x:{ticks:xt,grid:{color:gc}}}}});
-  renderStatBar("liqStat",pick(d.liquidity?.values||[],liqAg.idx).map(v=>{const n=parseFloat(v);return isNaN(n)?null:n;}),liqAg.labels,"Rs.Bn",2);
-  recentTable("liqTbl",d.liquidity?.labels||[],d.liquidity?.values||[],"Rs.Bn",2);
+  // Market Liquidity: stacked bars = Overnight liquidity (blue) + (Net minus overnight) (gold);
+  // line on top = Total (Net liquidity). Data: liquidity.values (overnight, Excel "Liquidity" column)
+  // and liquidity.net (Excel "Net Liquidity" column, the column right next to it).
+  {
+    const lq=d.liquidity||{};
+    const numA=a=>(a||[]).map(v=>{const n=parseFloat(v);return isNaN(n)?null:n;});
+    let labsAll=(lq.labels||[]).slice(),ovAll=numA(lq.values),netAll=numA(lq.net);
+    const hasNet=netAll.some(v=>v!=null);
+    if(!hasNet)netAll=ovAll.slice();
+    else{
+      // Only show the period that actually has Net liquidity: start at the first date with a Net value
+      // (the Overnight "Liquidity" column may go back further than the Net column).
+      const st0=netAll.findIndex(v=>v!=null);
+      if(st0>0){labsAll=labsAll.slice(st0);ovAll=ovAll.slice(st0);netAll=netAll.slice(st0);}
+    }
+    const ag=aggregateIdx(labsAll,GRANS.liq);
+    const ov=pick(ovAll,ag.idx),net=pick(netAll,ag.idx);
+    const gap=ov.map((v,i)=>(v!=null&&net[i]!=null)?Math.max(+(net[i]-v).toFixed(4),0):null);
+    charts.liq=new Chart(document.getElementById("liqChart"),{type:"bar",
+      data:{labels:ag.labels,datasets:[
+        {type:"line",label:"Total (Net liquidity)",data:net,borderColor:"#eaf2fb",backgroundColor:"#eaf2fb",borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0,order:0,stack:"net"},
+        {type:"bar",label:"Overnight liquidity",data:ov,backgroundColor:"#7b9fd0",borderWidth:0,stack:"liq",order:1,barPercentage:0.9,categoryPercentage:1},
+        {type:"bar",label:"Net minus overnight",data:gap,backgroundColor:"#c9a227",borderWidth:0,stack:"liq",order:1,barPercentage:0.9,categoryPercentage:1}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+        plugins:{datalabels:{display:false},legend:{display:true,labels:{color:tc,font:{size:10},boxWidth:12}},
+          tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.parsed.y!=null?c.parsed.y.toFixed(2):"—")}}},
+        scales:{x:{stacked:true,ticks:xt,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:tf},grid:{color:gc},title:{display:true,text:"Rs.Bn",color:tc,font:tf}}}}});
+    // Latest values (always the newest row, independent of W/M/Y) + day-on-day change
+    const lastIdx=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return i;return -1;};
+    const prevIdx=(a,i)=>{for(let k=i-1;k>=0;k--)if(a[k]!=null)return k;return -1;};
+    const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const showLbl=l=>{const m=String(l).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?((+m[3])+" "+MON[+m[2]-1]):String(l);};
+    const card=(title,a,color)=>{
+      const ci=lastIdx(a);if(ci<0)return"";const pi=prevIdx(a,ci);
+      const cur=a[ci],diff=pi>=0?+(cur-a[pi]).toFixed(2):null;
+      const cls=diff==null||diff===0?"flat":diff>0?"up":"down",arr=diff==null||diff===0?"▸":diff>0?"▲":"▼";
+      return `<div class="sofr-card" style="--sc:${color}"><div class="sc-lbl">${escHtml(title)}, ${escHtml(showLbl(labsAll[ci]))}</div><div class="sc-val">${cur.toFixed(2)}<span>Rs.Bn</span></div><div class="sc-chg ${cls}">${diff==null?"—":arr+" "+Math.abs(diff).toFixed(2)+" vs prev day"}</div></div>`;};
+    const st=document.getElementById("liqStat");
+    if(st){
+      const cards=(hasNet?card("Net liquidity",netAll,"#eaf2fb"):"")+card(hasNet?"Overnight liquidity":"Market liquidity",ovAll,"#7b9fd0");
+      st.innerHTML=cards?`<div class="sofr-cards" style="grid-template-columns:repeat(2,1fr);margin-top:8px">${cards}</div>`:'<div class="np">Not published yet</div>';
+    }
+    const tb=document.getElementById("liqTbl");
+    if(tb){
+      const rows=[];for(let i=labsAll.length-1;i>=0&&rows.length<8;i--){if(ovAll[i]!=null||netAll[i]!=null)rows.push(i);}
+      if(!rows.length)tb.innerHTML='<div class="np">Not published yet</div>';
+      else tb.innerHTML='<table><thead><tr><th>Date</th><th>Overnight</th>'+(hasNet?'<th>Net</th>':'')+'<th>Δ</th></tr></thead><tbody>'+rows.map(i=>{
+        const ref=hasNet?netAll:ovAll,cur=ref[i];let pv=null;for(let k=i-1;k>=0;k--){if(ref[k]!=null){pv=ref[k];break;}}
+        const df=cur!=null&&pv!=null?+(cur-pv).toFixed(2):null,cl=df==null||df===0?"":df>0?"chg-up":"chg-dn",ar=df==null||df===0?"":df>0?"▲":"▼";
+        const f=v=>v!=null?v.toFixed(2):"—";
+        return `<tr><td>${escHtml(showLbl(labsAll[i]))}</td><td>${f(ovAll[i])}</td>`+(hasNet?`<td>${f(netAll[i])}</td>`:"")+`<td class="${cl}">${df==null?"—":ar+" "+Math.abs(df).toFixed(2)}</td></tr>`;}).join("")+'</tbody></table>';
+    }
+  }
   {const ltEl=document.getElementById('netLtVal'),mlEl=document.getElementById('netMktLiqVal');
    const fv=v=>{if(v==null||v==='')return '—';const n=parseFloat(v);return isNaN(n)?'—':n.toFixed(2);};
    if(ltEl)ltEl.innerHTML=fv(d.netOutstandingLT)+'<span class="cmp-unit">Bn</span>';
