@@ -400,10 +400,10 @@ canvas{max-width:100%!important}
   <!-- MONEY MARKET HEADER -->
   
   <div class="grid-2x2">
-    <div class="panel"><div class="panel-title pt-row" data-sec="liquidity"><span>Market Liquidity (Rs.Bn)</span><span class="mini-gran"><button class="mg-btn" onclick="setChartGran('liq',7,this)" title="Last 7 working days">W</button><button class="mg-btn" onclick="setChartGran('liq',30,this)" title="Last 30 data points">M</button><button class="mg-btn active" onclick="setChartGran('liq','all',this)" title="Full year (all data)">Y</button></span></div><canvas id="liqChart" style="height:260px;max-height:260px"></canvas>
+    <div class="panel"><div class="panel-title pt-row" data-sec="liquidity"><span>Market Liquidity (Rs.Bn)</span><span class="mini-gran"><button class="mg-btn" onclick="setChartGran('liq',7,this)" title="Last 7 working days">W</button><button class="mg-btn" onclick="setChartGran('liq',30,this)" title="Last 30 data points">M</button><button class="mg-btn active" onclick="setChartGran('liq','all',this)" title="Full year (all data)">Y</button></span></div><canvas id="liqChart" style="height:260px;max-height:260px"></canvas><div class="mini-tbl" id="liqTbl" style="max-height:none"></div>
       <div class="cmp-card" style="margin-top:10px">
-        <div class="cmp-col"><div class="cmp-label">O/N Liquidity <span class="cmp-date" id="onLiqDate"></span></div><div class="cmp-value" style="color:#7b9fd0" id="onLiqVal">—<span class="cmp-unit">Bn</span></div></div>
-        <div class="cmp-col"><div class="cmp-label">Net Market Liquidity <span class="cmp-date" id="netMktLiqDate"></span></div><div class="cmp-value" style="color:#c9a227" id="netMktLiqVal">—<span class="cmp-unit">Bn</span></div></div>
+        <div class="cmp-col"><div class="cmp-label">O/N Liquidity <span class="cmp-date" id="onLiqDate"></span></div><div class="cmp-value" style="color:#7b9fd0" id="onLiqVal">—<span class="cmp-unit">Bn</span></div><div class="cmp-date" id="onLiqChg"></div></div>
+        <div class="cmp-col"><div class="cmp-label">Net Market Liquidity <span class="cmp-date" id="netMktLiqDate"></span></div><div class="cmp-value" style="color:#c9a227" id="netMktLiqVal">—<span class="cmp-unit">Bn</span></div><div class="cmp-date" id="netMktLiqChg"></div></div>
       </div>
     </div>
     <div class="panel" id="mm-panel">
@@ -2525,7 +2525,7 @@ function buildCharts(d){
   const gc="rgba(26,48,80,.5)",tc="#7fa3c8",tf={size:10};
   const xt={color:tc,font:{size:8},autoSkip:true,maxTicksLimit:12,maxRotation:0};
   destroyChart("liq");
-  // Market Liquidity: stacked bars = Overnight liquidity (blue) + (Net minus overnight) (gold);
+  // Market Liquidity: stacked bars = Overnight liquidity (blue) + (Outstanding term repo) (gold);
   // line on top = Total (Net liquidity). Data: liquidity.values (overnight, Excel "Liquidity" column)
   // and liquidity.net (Excel "Net Liquidity" column, the column right next to it).
   {
@@ -2547,7 +2547,7 @@ function buildCharts(d){
       data:{labels:ag.labels,datasets:[
         {type:"line",label:"Total (Net liquidity)",data:net,borderColor:"#eaf2fb",backgroundColor:"#eaf2fb",borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0,order:0,stack:"net"},
         {type:"bar",label:"Overnight liquidity",data:ov,backgroundColor:"#7b9fd0",borderWidth:0,stack:"liq",order:1,barPercentage:0.9,categoryPercentage:1},
-        {type:"bar",label:"Net minus overnight",data:gap,backgroundColor:"#c9a227",borderWidth:0,stack:"liq",order:1,barPercentage:0.9,categoryPercentage:1}]},
+        {type:"bar",label:"Outstanding term repo",data:gap,backgroundColor:"#c9a227",borderWidth:0,stack:"liq",order:1,barPercentage:0.9,categoryPercentage:1}]},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
         plugins:{datalabels:{display:false},legend:{display:true,labels:{color:tc,font:{size:10},boxWidth:12}},
           tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.parsed.y!=null?c.parsed.y.toFixed(2):"—")}}},
@@ -2565,6 +2565,21 @@ function buildCharts(d){
       const dl=idx>=0?"("+showLbl(labsAll[idx])+")":"";
       const a=document.getElementById("onLiqDate"),b=document.getElementById("netMktLiqDate");
       if(a)a.textContent=dl;if(b)b.textContent=hasNet?dl:"";
+      // change vs the previous available date (previous non-empty row of the same series)
+      const prevI=(arr,i)=>{for(let k=i-1;k>=0;k--)if(arr[k]!=null)return k;return -1;};
+      const chg=(arr,i)=>{if(i<0)return null;const p=prevI(arr,i);return p<0?null:{d:arr[i]-arr[p],p};};
+      const chgHtml=c=>c==null?"":(Math.abs(c.d)<0.005?'<span style="color:#7fa3c8">— no change</span>':'<span style="color:'+(c.d>0?'#6dd4a0':'#ff8a78')+'">'+(c.d>0?'▲ +':'▼ ')+c.d.toFixed(2)+' Bn</span> <span style="color:#7fa3c8">vs prev</span>');
+      const cO=chg(ovAll,idx),cN=hasNet?chg(netAll,idx):null;
+      const e1=document.getElementById("onLiqChg"),e2=document.getElementById("netMktLiqChg");
+      if(e1)e1.innerHTML=chgHtml(cO);if(e2)e2.innerHTML=chgHtml(cN);
+      // mini table: latest 10 dates, newest first
+      const tb=document.getElementById("liqTbl");
+      if(tb){
+        const cell=(arr,i)=>{if(arr[i]==null)return '<td>—</td><td>—</td>';const c=chg(arr,i);
+          return '<td>'+fv(arr[i])+'</td><td class="'+(c==null?'':c.d>0?'chg-up':c.d<0?'chg-dn':'')+'">'+(c==null?'—':(c.d>0?'▲ +':c.d<0?'▼ ':'')+c.d.toFixed(2))+'</td>';};
+        const rows=[];for(let i=Math.min(idx,ovAll.length-1);i>=0&&rows.length<10;i--)rows.push('<tr><td>'+showLbl(labsAll[i])+'</td>'+cell(ovAll,i)+(hasNet?cell(netAll,i):'<td>—</td><td>—</td>')+'</tr>');
+        tb.innerHTML=rows.length?'<table><thead><tr><th>Date</th><th>O/N Liq.</th><th>Chg</th><th>Net Liq.</th><th>Chg</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'';
+      }
     }
   }
   // Intraday SPOT rate movement (CASH intentionally excluded — SPOT only).
