@@ -3359,10 +3359,10 @@
     },
     {
      "month": "NOVEMBER",
-     "purchase": null,
-     "sales": null,
-     "netYtd": null,
-     "reserve": null
+     "purchase": 336,
+     "sales": 0,
+     "netYtd": 2075.5,
+     "reserve": 7378.3
     },
     {
      "month": "DECEMBER",
@@ -3372,12 +3372,12 @@
      "reserve": null
     }
    ],
-   "totalPurchase": 2186.3,
+   "totalPurchase": 2522.3,
    "totalSales": 446.80000000000007,
-   "netForYear": 1739.5
+   "netForYear": 2075.5
   }
  ],
- "fxInterventionLastReserve": 7042.3,
+ "fxInterventionLastReserve": 7378.3,
  "fxSummary": [
   {
    "tenor": "SPOT",
@@ -3571,7 +3571,8 @@
    "6 Nov",
    "13 Nov",
    "20 Nov",
-   "27 Nov"
+   "27 Nov",
+   "4 Dec"
   ],
   "values": [
    143617,
@@ -3608,7 +3609,8 @@
    184862,
    179415,
    170832,
-   170092
+   170092,
+   169462
   ]
  },
  "cbsl": {
@@ -4110,7 +4112,7 @@
   },
   {
    "month": "October",
-   "value": "7,086Mn",
+   "value": "7,104Mn",
    "show": true
   }
  ],
@@ -8960,7 +8962,7 @@
   "",
   "📅 Date: 20 November 2026"
  ],
- "date": "2026-12-04",
+ "date": "2026-12-06",
  "tbondAucResult": {
   "date": "29th October 2026",
   "rows": [
