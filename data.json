@@ -7455,7 +7455,7 @@
  "keyDates": [
   {
    "label": "Next Squaring Off Day",
-   "date": "2026-12-08",
+   "date": "2026-12-22",
    "show": true
   },
   {
@@ -7466,11 +7466,6 @@
   {
    "label": "Next T-Bond Auction Day",
    "date": "2026-09-11",
-   "show": true
-  },
-  {
-   "label": "Next FOMC Meeting Day",
-   "date": "2026-12-08",
    "show": true
   }
  ],
