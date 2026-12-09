@@ -1925,8 +1925,9 @@ function renderBondTxnVol(d){
       // independent of the panel's own live "Closing:" badge — the linked document may be
       // dated differently from today's live-computed closing date.
       const manualDt=d&&d.bondTransVolLinkDate&&String(d.bondTransVolLinkDate).trim();
-      const label='Trade Summary'+(manualDt?' — '+manualDt:'')+' \u2192';
-      moreEl.innerHTML='<a href="'+escHtml(lkT)+'" target="_blank" rel="noopener noreferrer" class="news-more-btn" style="padding:4px 12px;font-size:10px">'+escHtml(label)+'</a>';
+      // day suffix (st/nd/rd/th) as small superscript letters, leading zero dropped ("07th" -> "7th")
+      const dtHtml=manualDt?escHtml(manualDt).replace(/\b0?(\d{1,2})(st|nd|rd|th)\b/gi,(m,n,o)=>(+n)+'<sup>'+o.toLowerCase()+'</sup>'):'';
+      moreEl.innerHTML='<a href="'+escHtml(lkT)+'" target="_blank" rel="noopener noreferrer" class="news-more-btn" style="padding:4px 12px;font-size:10px">Trade Summary'+(dtHtml?' — '+dtHtml:'')+' \u2192</a>';
     }else{
       moreEl.innerHTML='';
     }
