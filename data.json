@@ -2054,41 +2054,55 @@
   }
  ],
  "bondTransVol": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "rows": [
    {
-    "isin": "LKB00827A151",
-    "maturity": "2027-01-15",
-    "remYears": 0.106849315068493,
-    "amount": 5.5,
+    "isin": "LKB00530C017",
+    "maturity": "2030-03-01",
+    "remYears": 3.23013698630137,
+    "amount": 5200,
     "show": true
    },
    {
-    "isin": "LKB00529L150",
-    "maturity": "2029-12-15",
-    "remYears": 3.02465753424658,
-    "amount": 235.985,
+    "isin": "LKB00530G018",
+    "maturity": "2030-07-01",
+    "remYears": 3.56438356164384,
+    "amount": 100,
     "show": true
    },
    {
-    "isin": "LKB00531B017",
-    "maturity": "2031-02-01",
-    "remYears": 4.15616438356164,
-    "amount": 76.566,
+    "isin": "LKB00530H016",
+    "maturity": "2030-08-01",
+    "remYears": 3.64931506849315,
+    "amount": 100,
+    "show": true
+   },
+   {
+    "isin": "LKB00730J158",
+    "maturity": "2030-10-15",
+    "remYears": 3.85479452054795,
+    "amount": 291.851603,
+    "show": true
+   },
+   {
+    "isin": "LKB01031L016",
+    "maturity": "2031-12-01",
+    "remYears": 4.98356164383562,
+    "amount": 100,
     "show": true
    },
    {
     "isin": "LKB00934J156",
     "maturity": "2034-10-15",
-    "remYears": 7.86027397260274,
-    "amount": 820,
+    "remYears": 7.85753424657534,
+    "amount": 400,
     "show": true
    },
    {
     "isin": "LKB01136H151",
     "maturity": "2036-08-15",
-    "remYears": 9.6958904109589,
-    "amount": 400,
+    "remYears": 9.69315068493151,
+    "amount": 465,
     "show": true
    }
   ]
