@@ -3263,62 +3263,57 @@
  "fxSummary": [
   {
    "tenor": "SPOT",
-   "volume": 27,
-   "wa": 333.0789
+   "volume": 20.75,
+   "wa": 333.101
   },
   {
    "tenor": "TOM",
-   "volume": 5.65,
-   "wa": 333.0403
+   "volume": 9.75,
+   "wa": 333.0836
   },
   {
    "tenor": "CASH",
-   "volume": 8.75,
-   "wa": 333.0186
+   "volume": 17.2,
+   "wa": 333.0453
   },
   {
    "tenor": "Sub Total",
-   "volume": 41.4,
+   "volume": 47.7,
    "wa": null
+  },
+  {
+   "tenor": "S+3",
+   "volume": 11.5,
+   "wa": 333.253
   },
   {
    "tenor": "1W",
    "volume": 1,
-   "wa": 333.2
+   "wa": 333.2875
   },
   {
    "tenor": "2W",
-   "volume": 1,
-   "wa": 333.58
+   "volume": 2,
+   "wa": 333.8113
+  },
+  {
+   "tenor": "3W",
+   "volume": 2.8,
+   "wa": 334.0491
   },
   {
    "tenor": "1M",
-   "volume": 1.4,
-   "wa": 334.2136
-  },
-  {
-   "tenor": "2M",
-   "volume": 2.01,
-   "wa": 335.5036
-  },
-  {
-   "tenor": "3M",
-   "volume": 1,
-   "wa": 336.8
-  },
-  {
-   "tenor": "4M",
-   "volume": 0.9,
-   "wa": 338.2
+   "volume": 19,
+   "wa": 334.5351
   },
   {
    "tenor": "Sub Total (Forwards)",
-   "volume": 7.31,
+   "volume": 36.3,
    "wa": null
   },
   {
    "tenor": "Grand Total",
-   "volume": 48.71,
+   "volume": 84,
    "wa": null
   }
  ],
@@ -7116,13 +7111,6 @@
  },
  "fomc": [
   {
-   "date": "17th Jun 2026",
-   "range": "3.50% – 3.75%",
-   "repo": "3.75%",
-   "rrepo": "",
-   "show": true
-  },
-  {
    "date": "29th July  2026",
    "range": "3.50% – 3.75%",
    "repo": "3.75%",
@@ -7140,6 +7128,13 @@
    "date": "28th Oct  2026",
    "range": "3.75% – 4.00%",
    "repo": "4.0%",
+   "rrepo": "",
+   "show": true
+  },
+  {
+   "date": "9th Dec 2026",
+   "range": "4.00% – 4.25%",
+   "repo": "4.25%",
    "rrepo": "",
    "show": true
   }
