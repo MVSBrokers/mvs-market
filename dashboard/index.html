@@ -2569,18 +2569,19 @@ function buildCharts(d){
       if(a)a.textContent=dl;if(b)b.textContent=hasNet?dl:"";
       // change vs the previous available date (previous non-empty row of the same series)
       const prevI=(arr,i)=>{for(let k=i-1;k>=0;k--)if(arr[k]!=null)return k;return -1;};
-      const chg=(arr,i)=>{if(i<0)return null;const p=prevI(arr,i);return p<0?null:{d:arr[i]-arr[p],p};};
-      const chgHtml=c=>c==null?"":(Math.abs(c.d)<0.005?'<span style="color:#7fa3c8">— no change</span>':'<span style="color:'+(c.d>0?'#6dd4a0':'#ff8a78')+'">'+(c.d>0?'▲ +':'▼ ')+c.d.toFixed(2)+' Bn</span> <span style="color:#7fa3c8">vs prev</span>');
+      const chg=(arr,i)=>{if(i<0)return null;const p=prevI(arr,i);return p<0?null:{d:arr[i]-arr[p],p,pc:arr[p]?((arr[i]-arr[p])/Math.abs(arr[p])*100):null};};
+      const pct=c=>(c==null||c.pc==null)?'—':(c.pc>0?'+':'')+c.pc.toFixed(2)+'%';
+      const chgHtml=c=>c==null?"":(Math.abs(c.d)<0.005?'<span style="color:#7fa3c8">— no change</span>':'<span style="color:'+(c.d>0?'#6dd4a0':'#ff8a78')+'">'+(c.d>0?'▲ +':'▼ ')+c.d.toFixed(2)+' Bn ('+pct(c)+')</span> <span style="color:#7fa3c8">vs prev</span>');
       const cO=chg(ovAll,idx),cN=hasNet?chg(netAll,idx):null;
       const e1=document.getElementById("onLiqChg"),e2=document.getElementById("netMktLiqChg");
       if(e1)e1.innerHTML=chgHtml(cO);if(e2)e2.innerHTML=chgHtml(cN);
       // mini table: latest 10 dates, newest first
       const tb=document.getElementById("liqTbl");
       if(tb){
-        const cell=(arr,i)=>{if(arr[i]==null)return '<td>—</td><td>—</td>';const c=chg(arr,i);
-          return '<td>'+fv(arr[i])+'</td><td class="'+(c==null?'':c.d>0?'chg-up':c.d<0?'chg-dn':'')+'">'+(c==null?'—':(c.d>0?'▲ +':c.d<0?'▼ ':'')+c.d.toFixed(2))+'</td>';};
-        const rows=[];for(let i=Math.min(idx,ovAll.length-1);i>=0&&rows.length<10;i--)rows.push('<tr><td>'+showLbl(labsAll[i])+'</td>'+cell(ovAll,i)+(hasNet?cell(netAll,i):'<td>—</td><td>—</td>')+'</tr>');
-        tb.innerHTML=rows.length?'<table><thead><tr><th>Date</th><th>O/N Liq.</th><th>Chg</th><th>Net Liq.</th><th>Chg</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'';
+        const cell=(arr,i)=>{if(arr[i]==null)return '<td>—</td><td>—</td><td>—</td>';const c=chg(arr,i);const k=(c==null?'':c.d>0?'chg-up':c.d<0?'chg-dn':'');
+          return '<td>'+fv(arr[i])+'</td><td class="'+k+'">'+(c==null?'—':(c.d>0?'▲ +':c.d<0?'▼ ':'')+c.d.toFixed(2))+'</td><td class="'+k+'">'+pct(c)+'</td>';};
+        const rows=[];for(let i=Math.min(idx,ovAll.length-1);i>=0&&rows.length<10;i--)rows.push('<tr><td>'+showLbl(labsAll[i])+'</td>'+cell(ovAll,i)+(hasNet?cell(netAll,i):'<td>—</td><td>—</td><td>—</td>')+'</tr>');
+        tb.innerHTML=rows.length?'<table><thead><tr><th>Date</th><th>O/N Liq.</th><th>Chg</th><th>%</th><th>Net Liq.</th><th>Chg</th><th>%</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'';
       }
     }
   }
