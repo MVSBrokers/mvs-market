@@ -668,7 +668,6 @@ canvas{max-width:100%!important}
           <thead><tr><th>Date</th><th>Range</th><th>O/N REPO</th><th>O/N R/REPO</th></tr></thead>
           <tbody id="dyn-fomc"></tbody>
         </table>
-        <div class="rpt-note" style="color:#c8a84b;font-weight:700" id="dyn-fomc-next">Next FOMC Meeting: 28 &ndash; 29 July 2026</div>
       </div>
     </div>
 
@@ -2309,7 +2308,6 @@ function renderExtras(d){
   {const r=d.remittances||{};set('dyn-remit',`<tr><td>Inflows</td><td>${fmt2(r.apr)}</td><td>${fmt2(r.may)}</td><td style="color:${chgClr(r.yoy)};font-weight:700">${fmt2(r.yoy)}</td></tr>`);}
   // Global — FOMC
   set('dyn-fomc',(d.fomc||[]).filter(r=>r.show!==false).map(r=>`<tr><td>${escHtml(r.date)}</td><td>${escHtml(r.range)}</td><td>${fmt2(r.repo)}</td><td>${fmt2(r.rrepo)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');
-  {const fk=(d.keyDates||[]).find(k=>/fomc/i.test(k.label));if(fk&&E('dyn-fomc-next')){const i=eventDayInfo(fk.date);E('dyn-fomc-next').textContent='Next FOMC Meeting: '+i.dstr+(i.daysTxt?'  ('+i.daysTxt+')':'');}}
   // FX — spot overview + cross rates
   {const s=d.spot||{};const sp=v=>bondDisplay(v)||'—';set('dyn-spot',
 `<tr><td>Opening Spot</td><td style="text-align:right">${sp(s.open)}</td></tr>
