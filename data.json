@@ -2070,41 +2070,76 @@
   }
  ],
  "bondTransVol": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "rows": [
    {
-    "isin": "LKB01028C151",
-    "maturity": "2028-03-15",
-    "remYears": 1.26575342465753,
-    "amount": 500,
+    "isin": "LKB00827A151",
+    "maturity": "2027-01-15",
+    "remYears": 0.0986301369863014,
+    "amount": 5.5,
     "show": true
    },
    {
     "isin": "LKB00629I154",
     "maturity": "2029-09-15",
-    "remYears": 2.76986301369863,
-    "amount": 635,
+    "remYears": 2.76712328767123,
+    "amount": 3260.605,
     "show": true
    },
    {
     "isin": "LKB00529J154",
     "maturity": "2029-10-15",
-    "remYears": 2.85205479452055,
-    "amount": 1982,
+    "remYears": 2.84931506849315,
+    "amount": 2000,
+    "show": true
+   },
+   {
+    "isin": "LKB00529L150",
+    "maturity": "2029-12-15",
+    "remYears": 3.01643835616438,
+    "amount": 77.056,
     "show": true
    },
    {
     "isin": "LKB00730J158",
     "maturity": "2030-10-15",
-    "remYears": 3.85205479452055,
-    "amount": 100,
+    "remYears": 3.84931506849315,
+    "amount": 500,
     "show": true
    },
    {
     "isin": "LKB01031L016",
     "maturity": "2031-12-01",
-    "remYears": 4.98082191780822,
+    "remYears": 4.97808219178082,
     "amount": 1600,
+    "show": true
+   },
+   {
+    "isin": "LKB01032G014",
+    "maturity": "2032-07-01",
+    "remYears": 5.56164383561644,
+    "amount": 100,
+    "show": true
+   },
+   {
+    "isin": "LKB00934F154",
+    "maturity": "2034-06-15",
+    "remYears": 7.51780821917808,
+    "amount": 169.077186,
+    "show": true
+   },
+   {
+    "isin": "LKB00934J156",
+    "maturity": "2034-10-15",
+    "remYears": 7.85205479452055,
+    "amount": 1000,
+    "show": true
+   },
+   {
+    "isin": "LKB01136H151",
+    "maturity": "2036-08-15",
+    "remYears": 9.68767123287671,
+    "amount": 400,
     "show": true
    }
   ]
@@ -9120,7 +9155,7 @@
   "",
   "📅 Date: 09 December 2026"
  ],
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "tbondAucResult": {
   "date": "29th October 2026",
   "rows": [
