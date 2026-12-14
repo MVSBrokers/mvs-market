@@ -7814,7 +7814,7 @@
    "auction": "2026-12-16",
    "settle": "2026-12-18",
    "tenor": "91 Days, 182 Days and 364 Days",
-   "amount": null,
+   "amount": 60,
    "show": true
   },
   {
