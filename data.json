@@ -9187,7 +9187,8 @@
  "bondTransVolLink": "https://www.treasury.gov.lk/api/file/57eb7aed-02ff-4b40-af11-5787ab066972",
  "bondTransVolLinkDate": "11th December  2026",
  "hidden": {
-  "tbills": true
+  "tbills": true,
+  "mmrates": true
  },
  "headers": {
   "bond": [
