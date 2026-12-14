@@ -9159,25 +9159,25 @@
  ],
  "date": "2026-12-14",
  "tbondAucResult": {
-  "date": "29th October 2026",
+  "date": "11 DECEMBER 2026",
   "rows": [
    {
-    "tenor": "15.05.2030",
-    "waYield": 11.44,
-    "issueAmt": 40000,
-    "acceptAmt": 40000
+    "tenor": "15.09.2029",
+    "waYield": 11.04,
+    "issueAmt": "60,000",
+    "acceptAmt": 55053
+   },
+   {
+    "tenor": "15.12.2032",
+    "waYield": 11.83,
+    "issueAmt": "70,000",
+    "acceptAmt": "70,000"
    },
    {
     "tenor": "15.10.2034",
-    "waYield": 12.61,
-    "issueAmt": 40000,
-    "acceptAmt": 40000
-   },
-   {
-    "tenor": "15.08.2036",
-    "waYield": 12.85,
-    "issueAmt": 20000,
-    "acceptAmt": 20000
+    "waYield": 12.27,
+    "issueAmt": "80,000",
+    "acceptAmt": "80,000"
    }
   ]
  },
