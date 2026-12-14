@@ -4280,14 +4280,14 @@
   }
  ],
  "tourism": {
-  "apr": "185.6 Mn",
-  "may": "192.7 Mn",
-  "yoy": "0.97%"
+  "apr": "192.7",
+  "may": "271",
+  "yoy": "40.63%"
  },
  "remittances": {
-  "apr": "734.4",
-  "may": "735.6",
-  "yoy": "0.16%"
+  "apr": "735.6",
+  "may": "682",
+  "yoy": "-7.29%"
  },
  "gdpGrowth": [
   {
@@ -9202,14 +9202,14 @@
   ],
   "tourism": [
    "Tourism (USD)",
-   "September-2026",
    "October-2026",
+   "December-2026",
    "M-o-M Change (September)"
   ],
   "remit": [
    "Remittances (USD)",
-   "September-2026",
    "October-2026",
+   "December-2026",
    "M-o-M Change (September)"
   ],
   "reserves": [
