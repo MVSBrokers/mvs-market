@@ -9066,8 +9066,8 @@
  "newsLink": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
  "billAucLink": "https://www.treasury.gov.lk/api/file/adb0dcdc-49dc-4901-ad8b-fbbda6eb0300",
  "bondAucLink": "",
- "bondTransVolLink": "https://www.treasury.gov.lk/api/file/57eb7aed-02ff-4b40-af11-5787ab066972",
- "bondTransVolLinkDate": "11th December  2026",
+ "bondTransVolLink": "https://www.treasury.gov.lk/api/file/5d66a434-5369-41c0-8ea5-f995145e15e8",
+ "bondTransVolLinkDate": "14th December  2026",
  "hidden": {
   "tbills": true
  },
