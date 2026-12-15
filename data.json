@@ -18,24 +18,24 @@
  ],
  "callMarket": {
   "min": 8.8,
-  "max": 9.25,
-  "wa": 9.22,
-  "vol": 25.33
+  "max": 9.24,
+  "wa": 9.21,
+  "vol": 15
  },
  "repoMarket": {
-  "min": 9.3,
-  "max": 9.34,
-  "wa": 9.31,
-  "vol": 67.24
+  "min": 9.15,
+  "max": 9.31,
+  "wa": 9.3,
+  "vol": 68.24
  },
  "windows": {
   "sdf": {
-   "cur": null,
-   "prev": 179.74
+   "cur": 172.82,
+   "prev": 179.2
   },
   "slf": {
-   "cur": 0.13,
-   "prev": 0
+   "cur": 0,
+   "prev": 0.13
   }
  },
  "liquidity": {
@@ -273,7 +273,8 @@
    "9 Dec",
    "10 Dec",
    "11 Dec",
-   "14 Dec"
+   "14 Dec",
+   "15 Dec"
   ],
   "values": [
    128.14,
@@ -509,10 +510,11 @@
    239.84,
    259.67,
    279.74,
-   299.05
+   299.05,
+   275.65
   ],
-  "current": 299.05,
-  "previous": 279.74,
+  "current": 275.65,
+  "previous": 299.05,
   "net": [
    128.14,
    134.48,
@@ -747,7 +749,8 @@
    314.84,
    334.67,
    354.74,
-   354.05
+   354.05,
+   345.65
   ],
   "term": [
    0,
@@ -983,7 +986,8 @@
    75,
    75,
    75,
-   55
+   55,
+   70
   ]
  },
  "repoOvernight": [
@@ -9005,8 +9009,8 @@
  ],
  "execSummary": {
   "usdlkr": "333.25/ 333.35",
-  "liqDir": "increased",
-  "liqDelta": 19.31
+  "liqDir": "decreased",
+  "liqDelta": 23.4
  },
  "marketNews": [
   "📰 US FEDERAL RESERVE RAISES INTEREST RATES BY 25 BASIS POINTS",
@@ -10073,29 +10077,29 @@
    "values": {
     "repoOvernight": [
      {
-      "date": "14 Dec 2026",
-      "repoOffered": 120,
+      "date": "15 Dec 2026",
+      "repoOffered": 100,
       "reverseRepoOffered": null,
-      "received": 156,
-      "accepted": 120,
-      "minRate": 8.51,
+      "received": 87.83,
+      "accepted": 87.83,
+      "minRate": 8.52,
       "maxRate": 8.64,
-      "waYield": 8.57,
+      "waYield": 8.58,
       "show": true
      }
     ],
     "repoOMO": [
      {
-      "auction": "14 Dec 2026",
-      "settlement": "14 Dec 2026",
+      "auction": "15 Dec 2026",
+      "settlement": "15 Dec 2026",
       "repoOffered": 20,
       "reverseOffered": null,
-      "received": 0,
-      "accepted": 0,
-      "minRate": 0,
-      "maxRate": 0,
-      "waYield": 0,
-      "maturity": "21 Dec 2026",
+      "received": 15,
+      "accepted": 15,
+      "minRate": 9,
+      "maxRate": 9,
+      "waYield": 9,
+      "maturity": "22 Dec 2026",
       "tenure": 7,
       "show": true
      }
