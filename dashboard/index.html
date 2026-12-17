@@ -443,9 +443,10 @@ canvas{max-width:100%!important}
     <div class="panel">
       <div class="panel-title" data-sec="opr">Policy Rate (OPR) History</div>
       <div style="overflow-x:auto"><table style="font-size:12px">
-        <thead><tr><th>Effective Date</th><th>OPR (%)</th></tr></thead>
+        <thead><tr><th>Effective Date</th><th>Rate (%)</th></tr></thead>
         <tbody id="dyn-opr"></tbody>
       </table></div>
+      <div id="oprMore" style="text-align:center;margin-top:8px;display:none"><button type="button" class="news-more-btn" id="oprMoreBtn" style="padding:4px 14px;font-size:10px;cursor:pointer" onclick="toggleOpr()">View more</button></div>
       <div style="font-size:10px;font-weight:700;color:#c8a84b;letter-spacing:.8px;text-transform:uppercase;margin:12px 0 6px;border-top:1px solid #1a3050;padding-top:10px" data-sec="srr">Statutory Reserve Requirement (SRR)</div>
       <div style="overflow-x:auto" data-sec="srr"><table style="font-size:12px">
         <thead><tr><th>Effective Date</th><th>SRR (%)</th></tr></thead>
@@ -668,6 +669,7 @@ canvas{max-width:100%!important}
           <thead><tr><th>Date</th><th>Range</th><th>O/N REPO</th><th>O/N R/REPO</th></tr></thead>
           <tbody id="dyn-fomc"></tbody>
         </table>
+        <div id="fomcMore" style="text-align:center;margin-top:8px;display:none"><button type="button" class="news-more-btn" id="fomcMoreBtn" style="padding:4px 14px;font-size:10px;cursor:pointer" onclick="toggleFomc()">View more</button></div>
       </div>
     </div>
 
@@ -2307,7 +2309,8 @@ function renderExtras(d){
   {const t=d.tourism||{};set('dyn-tourism',`<tr><td>Earnings</td><td>${fmt2(t.apr)}</td><td>${fmt2(t.may)}</td><td style="color:${chgClr(t.yoy)};font-weight:700">${fmt2(t.yoy)}</td></tr>`);}
   {const r=d.remittances||{};set('dyn-remit',`<tr><td>Inflows</td><td>${fmt2(r.apr)}</td><td>${fmt2(r.may)}</td><td style="color:${chgClr(r.yoy)};font-weight:700">${fmt2(r.yoy)}</td></tr>`);}
   // Global — FOMC
-  set('dyn-fomc',(d.fomc||[]).filter(r=>r.show!==false).map(r=>`<tr><td>${escHtml(r.date)}</td><td>${escHtml(r.range)}</td><td>${fmt2(r.repo)}</td><td>${fmt2(r.rrepo)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');
+  {const rows=(d.fomc||[]).filter(r=>r.show!==false);
+   window._fomcFmt=fmt2;window._fomcRows=rows;window._fomcAll=!!window._fomcAll;renderFomc();}
   // FX — spot overview + cross rates
   {const s=d.spot||{};const sp=v=>bondDisplay(v)||'—';set('dyn-spot',
 `<tr><td>Opening Spot</td><td style="text-align:right">${sp(s.open)}</td></tr>
@@ -2320,7 +2323,7 @@ function renderExtras(d){
   // FX — CBSL Market Intervention (Purchase/Sales/Net/Reserve, by year — click a year to see the monthly breakdown)
   renderFxIntervention(d.fxIntervention,d.fxInterventionLastReserve);
   // Money Market — OPR + standing facilities
-  {const o=(d.opr||[]).filter(r=>r.show!==false);set('dyn-opr',o.map((x,i)=>`<tr><td>${escHtml(x.date)}</td><td${i===o.length-1?' style="color:#c8a84b;font-weight:700"':''}>${fmt2(x.rate)}</td></tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');}
+  window._oprFmt=fmt2;window._oprRows=(d.opr||[]).filter(r=>r.show!==false);window._oprAll=!!window._oprAll;renderOpr();
   {const sr=(d.srr||[]).filter(r=>r.show!==false);set('dyn-srr',sr.map((x,i)=>`<tr><td>${escHtml(x.date)}</td><td${i===sr.length-1?' style="color:#c8a84b;font-weight:700"':''}>${fmt2(x.rate)}</td></tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');}
   {const w=d.windows||{};set('dyn-windows',`<tr><td>Standing Deposit (SDF)</td><td>${fmt2(w.sdf&&w.sdf.cur)}</td><td style="color:#7fa3c8">${fmt2(w.sdf&&w.sdf.prev)}</td></tr><tr><td>Standing Lending (SLF)</td><td>${fmt2(w.slf&&w.slf.cur)}</td><td style="color:#7fa3c8">${fmt2(w.slf&&w.slf.prev)}</td></tr>`);}
   {const rows=(d.repoOvernight||[]).filter(r=>r.show!==false);
@@ -2424,7 +2427,7 @@ function renderExtras(d){
   {const c=d.callMarket||{},r=d.repoMarket||{};
    set('dyn-op-mm',`<tr><td>Call Money</td><td>${fmt2(c.max)}</td><td>${fmt2(c.min)}</td><td style="color:#c8a84b">${fmt2(c.wa)}</td><td>${fmt2(c.vol)}</td></tr>`+
      `<tr><td>Repo</td><td>${fmt2(r.max)}</td><td>${fmt2(r.min)}</td><td style="color:#c8a84b">${fmt2(r.wa)}</td><td>${fmt2(r.vol)}</td></tr>`);}
-  {const o=(d.opr||[]).filter(r=>r.show!==false);set('dyn-op-opr',o.map((x,i)=>`<tr><td>${escHtml(x.date)}</td><td${i===o.length-1?' style="color:#c8a84b;font-weight:700"':''}>${fmt2(x.rate)}</td></tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');}
+  {const o=oprSort(d.opr||[],true).filter(r=>r.show!==false&&r.rate!=null&&String(r.rate).trim()!=='');set('dyn-op-opr',o.map((x,i)=>`<tr><td>${escHtml(x.date)}</td><td${i===o.length-1?' style="color:#c8a84b;font-weight:700"':''}>${fmt2(x.rate)}</td></tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>');}
   {const lt=(d.tbills||[])[0]||{};const rows=[['3 Months','91 Days',lt.m3],['6 Months','182 Days',lt.m6],['1 Year','364 Days',lt.m12]];
    set('dyn-op-tbill3',rows.map(([t,dys,v])=>`<tr><td>${t}</td><td>${dys}</td><td style="color:#c8a84b">${bondDisplay(v)||'—'}</td></tr>`).join(''));}
   {const s=d.spot||{};const row=(l,v)=>`<div class="fx-ov-row"><span class="lbl">${l}</span><span class="val">${bondDisplay(v)||'—'}</span></div>`;
@@ -2521,6 +2524,28 @@ function recentTable(elId,labels,values,unit,dec,n){
   el.innerHTML=`<table><thead><tr><th>Date</th><th>${escHtml(unit||"")}</th><th>Δ</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+function oprTime(x){const m=String(x&&x.date||'').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):null;}
+function oprSort(rows,asc){const a=rows.slice();if(a.every(r=>oprTime(r)!=null))a.sort((x,y)=>asc?oprTime(x)-oprTime(y):oprTime(y)-oprTime(x));return a;}
+function renderOpr(){
+  const fmt2=window._oprFmt||(v=>v==null?'—':v),all=window._oprAll,N=10,rows=oprSort(window._oprRows||[],false),vis=all?rows:rows.slice(0,N);
+  const tb=document.getElementById('dyn-opr');if(!tb)return;
+  const has=v=>!(v==null||String(v).trim()==='');
+  const cell=(x,i)=>{const st=i===0?' style="color:#c8a84b;font-weight:700"':'';
+    if(has(x.sdfr)&&has(x.slfr)&&!has(x.rate))return `<td${st}>${fmt2(x.sdfr)} / ${fmt2(x.slfr)}</td>`;   // before OPR: SDFR / SLFR
+    return `<td${st}>${has(x.rate)?fmt2(x.rate):'—'}</td>`;};
+  tb.innerHTML=vis.map((x,i)=>`<tr><td>${escHtml(x.date)}</td>${cell(x,i)}</tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>';
+  const w=document.getElementById('oprMore'),bt=document.getElementById('oprMoreBtn');
+  if(w&&bt){w.style.display=rows.length>N?'block':'none';bt.textContent=all?'View less':'View more ('+(rows.length-N)+' more)';}
+}
+function toggleOpr(){window._oprAll=!window._oprAll;renderOpr();}
+function renderFomc(){
+  const fmt2=window._fomcFmt||(v=>v==null?'—':v),rows=window._fomcRows||[],all=window._fomcAll,N=10,vis=all?rows:rows.slice(0,N);
+  const tb=document.getElementById('dyn-fomc');if(!tb)return;
+  tb.innerHTML=vis.map(r=>`<tr><td>${escHtml(r.date)}</td><td>${escHtml(r.range)}</td><td>${fmt2(r.repo)}</td><td>${fmt2(r.rrepo)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>';
+  const w=document.getElementById('fomcMore'),bt=document.getElementById('fomcMoreBtn');
+  if(w&&bt){w.style.display=rows.length>N?'block':'none';bt.textContent=all?'View less':'View more ('+(rows.length-N)+' more)';}
+}
+function toggleFomc(){window._fomcAll=!window._fomcAll;renderFomc();}
 function buildCharts(d){
   const gc="rgba(26,48,80,.5)",tc="#7fa3c8",tf={size:10};
   const xt={color:tc,font:{size:8},autoSkip:true,maxTicksLimit:12,maxRotation:0};
