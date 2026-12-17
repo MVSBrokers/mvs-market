@@ -2527,15 +2527,15 @@ function recentTable(elId,labels,values,unit,dec,n){
 function oprTime(x){const m=String(x&&x.date||'').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1]):null;}
 function oprSort(rows,asc){const a=rows.slice();if(a.every(r=>oprTime(r)!=null))a.sort((x,y)=>asc?oprTime(x)-oprTime(y):oprTime(y)-oprTime(x));return a;}
 function renderOpr(){
-  const fmt2=window._oprFmt||(v=>v==null?'—':v),all=window._oprAll,N=10,rows=oprSort(window._oprRows||[],false),vis=all?rows:rows.slice(0,N);
+  const fmt2=window._oprFmt||(v=>v==null?'—':v),all=window._oprAll,N=10,rows=oprSort(window._oprRows||[],true),vis=all?rows:rows.slice(-N);   // same order as before: oldest at top, latest at the bottom (gold)
   const tb=document.getElementById('dyn-opr');if(!tb)return;
   const has=v=>!(v==null||String(v).trim()==='');
-  const cell=(x,i)=>{const st=i===0?' style="color:#c8a84b;font-weight:700"':'';
+  const cell=(x,i)=>{const st=i===vis.length-1?' style="color:#c8a84b;font-weight:700"':'';
     if(has(x.sdfr)&&has(x.slfr)&&!has(x.rate))return `<td${st}>${fmt2(x.sdfr)} / ${fmt2(x.slfr)}</td>`;   // before OPR: SDFR / SLFR
     return `<td${st}>${has(x.rate)?fmt2(x.rate):'—'}</td>`;};
   tb.innerHTML=vis.map((x,i)=>`<tr><td>${escHtml(x.date)}</td>${cell(x,i)}</tr>`).join('')||'<tr><td colspan="2" style="text-align:center;color:#5a7a9a;font-style:italic;padding:10px">Not published yet</td></tr>';
   const w=document.getElementById('oprMore'),bt=document.getElementById('oprMoreBtn');
-  if(w&&bt){w.style.display=rows.length>N?'block':'none';bt.textContent=all?'View less':'View more ('+(rows.length-N)+' more)';}
+  if(w&&bt){w.style.display=rows.length>N?'block':'none';bt.textContent=all?'View less':'View more ('+(rows.length-N)+' older)';}
 }
 function toggleOpr(){window._oprAll=!window._oprAll;renderOpr();}
 function renderFomc(){
