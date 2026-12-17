@@ -7246,7 +7246,239 @@
    3662.26
   ]
  },
- "fomc": [],
+ "fomc": [
+  {
+   "date": "9th December 2026",
+   "range": "4.00% – 4.25%",
+   "repo": "4.25%",
+   "rrepo": "4.0%",
+   "show": true
+  },
+  {
+   "date": "28th October 2026",
+   "range": "3.75% – 4.00%",
+   "repo": "4.0%",
+   "rrepo": "3.75%",
+   "show": true
+  },
+  {
+   "date": "17th September 2026",
+   "range": "3.75% – 4.00%",
+   "repo": "4.0%",
+   "rrepo": "3.75%",
+   "show": true
+  },
+  {
+   "date": "29th July 2026",
+   "range": "3.50% – 3.75%",
+   "repo": "3.75%",
+   "rrepo": "3.50%",
+   "show": true
+  },
+  {
+   "date": "11th December 2025",
+   "range": "3.50% – 3.75%",
+   "repo": "3.75%",
+   "rrepo": "3.50%",
+   "show": true
+  },
+  {
+   "date": "29th October 2025",
+   "range": "3.75% – 4.00%",
+   "repo": "4.0%",
+   "rrepo": "3.75%",
+   "show": true
+  },
+  {
+   "date": "17th September 2025",
+   "range": "4.00% – 4.25%",
+   "repo": "4.25%",
+   "rrepo": "4.0%",
+   "show": true
+  },
+  {
+   "date": "18th December 2024",
+   "range": "4.25% – 4.50%",
+   "repo": "4.50%",
+   "rrepo": "4.25%",
+   "show": true
+  },
+  {
+   "date": "7th November 2024",
+   "range": "4.50% – 4.75%",
+   "repo": "4.75%",
+   "rrepo": "4.50%",
+   "show": true
+  },
+  {
+   "date": "18th September 2024",
+   "range": "4.75% – 5.00%",
+   "repo": "5.0%",
+   "rrepo": "4.75%",
+   "show": true
+  },
+  {
+   "date": "26th July 2023",
+   "range": "5.25% – 5.50%",
+   "repo": "5.50%",
+   "rrepo": "5.25%",
+   "show": true
+  },
+  {
+   "date": "3rd May 2023",
+   "range": "5.00% – 5.25%",
+   "repo": "5.25%",
+   "rrepo": "5.0%",
+   "show": true
+  },
+  {
+   "date": "22nd March 2023",
+   "range": "4.75% – 5.00%",
+   "repo": "5.0%",
+   "rrepo": "4.75%",
+   "show": true
+  },
+  {
+   "date": "1st February 2023",
+   "range": "4.50% – 4.75%",
+   "repo": "4.75%",
+   "rrepo": "4.50%",
+   "show": true
+  },
+  {
+   "date": "15th December 2022",
+   "range": "4.25% – 4.50%",
+   "repo": "4.50%",
+   "rrepo": "4.25%",
+   "show": true
+  },
+  {
+   "date": "2nd November 2022",
+   "range": "3.75% – 4.00%",
+   "repo": "4.0%",
+   "rrepo": "3.75%",
+   "show": true
+  },
+  {
+   "date": "21st September 2022",
+   "range": "3.00% – 3.25%",
+   "repo": "3.25%",
+   "rrepo": "3.0%",
+   "show": true
+  },
+  {
+   "date": "27th July 2022",
+   "range": "2.25% – 2.50%",
+   "repo": "2.50%",
+   "rrepo": "2.25%",
+   "show": true
+  },
+  {
+   "date": "15th June 2022",
+   "range": "1.50% – 1.75%",
+   "repo": "1.75%",
+   "rrepo": "1.50%",
+   "show": true
+  },
+  {
+   "date": "4th May 2022",
+   "range": "0.75% – 1.00%",
+   "repo": "1.0%",
+   "rrepo": "0.75%",
+   "show": true
+  },
+  {
+   "date": "16th March 2022",
+   "range": "0.25% – 0.50%",
+   "repo": "0.50%",
+   "rrepo": "0.25%",
+   "show": true
+  },
+  {
+   "date": "16th March 2020",
+   "range": "0.00% – 0.25%",
+   "repo": "0.25%",
+   "rrepo": "0.0%",
+   "show": true
+  },
+  {
+   "date": "3rd March 2020",
+   "range": "1.00% – 1.25%",
+   "repo": "1.25%",
+   "rrepo": "1.0%",
+   "show": true
+  },
+  {
+   "date": "29th October 2019",
+   "range": "1.50% – 1.75%",
+   "repo": "1.75%",
+   "rrepo": "1.50%",
+   "show": true
+  },
+  {
+   "date": "18th September 2019",
+   "range": "1.75% – 2.00%",
+   "repo": "2.0%",
+   "rrepo": "1.75%",
+   "show": true
+  },
+  {
+   "date": "31st July 2019",
+   "range": "2.00% – 2.25%",
+   "repo": "2.25%",
+   "rrepo": "2.0%",
+   "show": true
+  },
+  {
+   "date": "19th December 2018",
+   "range": "2.25% – 2.50%",
+   "repo": "2.50%",
+   "rrepo": "2.25%",
+   "show": true
+  },
+  {
+   "date": "26th September 2018",
+   "range": "2.00% – 2.25%",
+   "repo": "2.25%",
+   "rrepo": "2.0%",
+   "show": true
+  },
+  {
+   "date": "13th June 2018",
+   "range": "1.75% – 2.00%",
+   "repo": "2.0%",
+   "rrepo": "1.75%",
+   "show": true
+  },
+  {
+   "date": "21st March 2018",
+   "range": "1.50% – 1.75%",
+   "repo": "1.75%",
+   "rrepo": "1.50%",
+   "show": true
+  },
+  {
+   "date": "14th December 2017",
+   "range": "1.25% – 1.50%",
+   "repo": "1.50%",
+   "rrepo": "1.25%",
+   "show": true
+  },
+  {
+   "date": "14th June 2017",
+   "range": "1.00% – 1.25%",
+   "repo": "1.25%",
+   "rrepo": "1.0%",
+   "show": true
+  },
+  {
+   "date": "15th March 2017",
+   "range": "0.75% – 1.00%",
+   "repo": "1.0%",
+   "rrepo": "0.75%",
+   "show": true
+  }
+ ],
  "sofr": {
   "labels": [
    "2026-10-01",
