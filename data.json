@@ -7246,36 +7246,7 @@
    3662.26
   ]
  },
- "fomc": [
-  {
-   "date": "29th July  2026",
-   "range": "3.50% – 3.75%",
-   "repo": "3.75%",
-   "rrepo": "3.50%",
-   "show": true
-  },
-  {
-   "date": "17th Sep  2026",
-   "range": "3.75% – 4.00%",
-   "repo": "4.0%",
-   "rrepo": "3.75%",
-   "show": true
-  },
-  {
-   "date": "28th Oct  2026",
-   "range": "3.75% – 4.00%",
-   "repo": "4.0%",
-   "rrepo": "3.75%",
-   "show": true
-  },
-  {
-   "date": "9th Dec 2026",
-   "range": "4.00% – 4.25%",
-   "repo": "4.25%",
-   "rrepo": "4.0%",
-   "show": true
-  }
- ],
+ "fomc": [],
  "sofr": {
   "labels": [
    "2026-10-01",
