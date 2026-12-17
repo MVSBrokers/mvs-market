@@ -820,6 +820,16 @@ function renderNode(value,path){
     return `<div><label>${k}</label>${renderNode(v,path+'.'+k)}</div>`;
   }).join('')+'</div>';
 }
+function liqNetSummary(){
+  const L=(LOADED&&LOADED.liquidity)||{},lb=L.labels||[],v=L.values||[],n=L.net||[],t=L.term||[];
+  const f=x=>(x==null||isNaN(x))?'—':(+x).toFixed(2);
+  const hasNet=n.some(x=>x!=null);
+  if(!lb.length)return '';
+  if(!hasNet)return '<div class="ed-sub" style="border-color:#e8917a"><div class="ed-sub-t" style="color:#e8917a">Net Liquidity — not calculated</div><div style="font-size:11px;color:#9fb6d4">The repo auction table (Auction Type … Amt. Accepted) was not found in the imported workbook, so only Liquidity is published. Paste the table into the Money Market sheet and import again.</div></div>';
+  let h='<div class="ed-sub"><div class="ed-sub-t" style="color:#6dd4a0">Net Liquidity — latest 8 dates (calculated from the repo table)</div><div class="ed-scroll"><table class="ed-tbl"><thead><tr><th>Date</th><th>Liquidity</th><th>Term repo</th><th>Net Liquidity</th></tr></thead><tbody>';
+  for(let i=lb.length-1,c=0;i>=0&&c<8;i--,c++)h+='<tr><td>'+lb[i]+'</td><td>'+f(v[i])+'</td><td>'+f(t[i])+'</td><td style="color:#c8a84b;font-weight:700">'+f(n[i])+'</td></tr>';
+  return h+'</tbody></table></div><div style="font-size:10px;color:#7fa3c8;margin-top:4px">Full list is in the table below (columns: values = Liquidity, term = term repo, net = Net Liquidity), oldest first.</div></div>';
+}
 function countPoints(secKey){
   const v=LOADED[secKey];
   if(v==null)return 0;
@@ -991,7 +1001,7 @@ function renderSections(){
         <div class="right">${canMute?`<button class="vis-btn ${muted?'off':'on'}" onclick="event.stopPropagation();toggleMute('${sec.id}')" title="${muted?'Notification muted — click to turn it back on':'Notification on — click to mute it'}">${muted?'🔕 Muted':'🔔 Notify'}</button>`:''}${canHide?`<button class="vis-btn ${hid?'off':'on'}" onclick="event.stopPropagation();toggleHide('${sec.id}')" title="${hid?'Hidden on the dashboard — click to show it':'Showing on the dashboard — click to hide it'}">${hid?'🚫 Hidden':'👁 Shown'}</button>`:''}<span class="sec-pub-state draft" id="pst-${sec.id}">DRAFT</span><span style="color:#5a7a9a;font-size:11px">▾</span></div>
       </div>
       <div class="sec-body">
-        ${presentEff?body:'<span class="muted">This section has no data in the imported workbook.</span>'}
+        ${presentEff?(sec.id==='liquidity'?liqNetSummary()+body:body):'<span class="muted">This section has no data in the imported workbook.</span>'}
         <div class="sec-foot"><div class="ps" id="ps-${sec.id}"></div>
           <button class="btn-green btn-sm" onclick="event.stopPropagation();publishSection('${sec.id}')">🚀 Publish this section</button>
         </div>
