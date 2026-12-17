@@ -1587,7 +1587,7 @@ function parseWorkbook(wb,XLSX){
          const typ=String(r[cT]).trim(),amt=num(r[cA]),st=dOf(r[cS]),mt=dOf(r[cM]),au=cD>=0?dOf(r[cD]):null;
          if(au!=null&&(minAuc==null||au<minAuc))minAuc=au;
          if(au!=null)REPOROWS.push({typ,au,st,mt,off:num(r[cT+1]),rec:num(r[cA-1]),acc:amt,min:num(r[cA+1]),max:num(r[cA+2]),wa:num(r[cA+3])});
-         if(!/overnight/i.test(typ)&&amt!=null&&amt>0&&st!=null&&mt!=null&&mt>st)terms.push({s:st,m:mt,amt});}
+         if(!/overnight/i.test(typ)&&amt!=null&&amt>0&&st!=null&&mt!=null&&mt>st)terms.push({s:(au!=null&&st<=au)?au+864e5:st,m:mt,amt});}   // same-day settling term repo (Short Term) counts from the NEXT day
      }
      if(terms.length&&TD.length&&!TD.some(t=>t==null)){
        const maxTen=Math.max(...terms.map(r=>Math.round((r.m-r.s)/864e5)));
