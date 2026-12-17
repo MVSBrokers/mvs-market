@@ -1550,6 +1550,19 @@ function parseWorkbook(wb,XLSX){
   const mm=S(find('moneymorket')||find('moneymarket')||'');
   if(mm.length){
     o.opr=[];for(let i=2;i<mm.length;i++){const raw=mm[i][0];if(typeof raw!=='string'||!/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(raw.trim()))break;if(mm[i][1]==null)continue;o.opr.push({date:raw.trim(),rate:String(mm[i][1]).trim(),show:true});}
+    // Full policy-rate history: a sheet named "Policy Rate" (Effective Date | SDFR | SLFR | OPR) replaces the short OPR list above.
+    {const pn=(wb.SheetNames||[]).find(n=>/^\s*policy\s*rate/i.test(n));
+     if(pn){const pr=S(pn),hist=[];
+      const f2=v=>{if(v==null||v==='')return '';const n=parseFloat(String(v).replace('%',''));return isNaN(n)?'':String(n);};
+      for(let i=0;i<pr.length;i++){const r=pr[i]||[];if(r[0]==null||/date/i.test(String(r[0])))continue;
+        const dd=(r[0] instanceof Date||typeof r[0]==='number')?xlDate(r[0]):null;
+        const txt=dd?String(dd.getDate()).padStart(2,'0')+'.'+String(dd.getMonth()+1).padStart(2,'0')+'.'+dd.getFullYear():String(r[0]).trim();
+        let sd=f2(r[1]),sl=f2(r[2]),op=f2(r[3]);
+        if(r[2]==null&&r[3]==null&&r[1]!=null){const pp=String(r[1]).split(/[\/,]/).map(x=>f2(x.trim())).filter(x=>x!=='');   // 2-column layout: "6.50 / 8.00" = SDFR / SLFR, a single value = OPR
+          if(pp.length>=2){sd=pp[0];sl=pp[1];op='';}else{sd='';sl='';op=pp[0]||'';}}
+        if(!sd&&!sl&&!op)continue;
+        hist.push({date:txt,sdfr:sd,slfr:sl,rate:op,show:true});}
+      if(hist.length)o.opr=hist;}}
     o.callMarket={min:num(mm[2][4]),max:num(mm[3][4]),wa:num(mm[4][4]),vol:num(mm[5][4])};
     o.repoMarket={min:num(mm[2][5]),max:num(mm[3][5]),wa:num(mm[4][5]),vol:num(mm[5][5])};
     {let _sdf=null,_slf=null;for(let i=0;i<mm.length;i++){const _l=String((mm[i]&&mm[i][3])||'').toLowerCase();if((/sdf|standing deposit/.test(_l))&&!_sdf)_sdf=mm[i];if((/slf|standing lending/.test(_l))&&!_slf)_slf=mm[i];}
@@ -1781,7 +1794,19 @@ function parseWorkbook(wb,XLSX){
     let fomc=[];for(let i=2;i<gl.length;i++){const c=gl[i]&&gl[i][16];
       if(c==null){if(fomc.length)break;continue;}            // blank row ends the FOMC table
       if(c instanceof Date||typeof c==='number'||/^date$/i.test(String(c).trim())){if(fomc.length)break;continue;}  // SOFR header/dates sit in the same column — never read them as FOMC rows
-      fomc.push({date:String(c).trim(),range:String(gl[i][17]).trim(),repo:pct(gl[i][18]),rrepo:'',show:true});}o.fomc=fomc;
+      fomc.push({date:String(c).trim(),range:String(gl[i][17]).trim(),repo:pct(gl[i][18]),rrepo:gl[i][19]!=null?pct(gl[i][19]):'',show:true});}o.fomc=fomc;
+    // Full FOMC history: if the workbook has a sheet named "FOMC" (Date | Range | O/N Repo | O/N R/Repo) it replaces the short table above.
+    {const fn=(wb.SheetNames||[]).find(n=>/fomc/i.test(n)&&n!==(find('globalmarket')||''));
+     if(fn){const fr=S(fn),hist=[];
+      const ord=n=>(n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+      for(let i=0;i<fr.length;i++){const r=fr[i]||[];if(r[0]==null||/^date$/i.test(String(r[0]).trim()))continue;
+        let d=r[0],txt;const dd=(d instanceof Date||typeof d==='number')?xlDate(d):null;
+        txt=dd?(dd.getDate()+ord(dd.getDate())+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][dd.getMonth()]+' '+dd.getFullYear()):String(d).trim();
+        if(r[1]==null)continue;
+        hist.push({date:txt,range:String(r[1]).trim(),repo:pct(r[2]),rrepo:r[3]!=null?pct(r[3]):'',show:true});}
+      const tm=x=>{const t=Date.parse(String(x.date).replace(/(\d)(st|nd|rd|th)\b/gi,'$1').replace(/\s+/g,' '));return isNaN(t)?null:t;};
+      if(hist.length&&hist.every(x=>tm(x)!=null))hist.sort((a,b)=>tm(b)-tm(a));   // newest first
+      if(hist.length)o.fomc=hist;}}
     // SOFR block: header row  Date | SOFR | 30 day | 90 day | 180 day  anywhere on the Global Market sheet; one row per US business day beneath it.
     {let hr=-1,hc=-1;
      for(let i=0;i<gl.length&&hr<0;i++){const r=gl[i]||[];for(let c=1;c<r.length;c++){if(typeof r[c]==='string'&&/^sofr$/i.test(r[c].trim())&&typeof r[c-1]==='string'&&/^date$/i.test(r[c-1].trim())){hr=i;hc=c-1;break;}}}
