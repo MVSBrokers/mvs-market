@@ -1795,6 +1795,18 @@ function parseWorkbook(wb,XLSX){
       if(c==null){if(fomc.length)break;continue;}            // blank row ends the FOMC table
       if(c instanceof Date||typeof c==='number'||/^date$/i.test(String(c).trim())){if(fomc.length)break;continue;}  // SOFR header/dates sit in the same column — never read them as FOMC rows
       fomc.push({date:String(c).trim(),range:String(gl[i][17]).trim(),repo:pct(gl[i][18]),rrepo:gl[i][19]!=null?pct(gl[i][19]):'',show:true});}o.fomc=fomc;
+    // FOMC table can sit anywhere on Global Market: find the header "Date | Range | O/N Repo ..." and read down until a blank row.
+    {let hr=-1,hc=-1;
+     for(let i=0;i<gl.length&&hr<0;i++){const r=gl[i]||[];for(let c=1;c<r.length-1;c++){if(typeof r[c]==='string'&&/^range$/i.test(r[c].trim())&&typeof r[c-1]==='string'&&/^date$/i.test(r[c-1].trim())&&typeof r[c+1]==='string'&&/repo/i.test(r[c+1])){hr=i;hc=c-1;break;}}}
+     if(hr>=0){const hist=[];
+      for(let i=hr+1;i<gl.length;i++){const r=gl[i]||[];if(r[hc]==null||r[hc+1]==null)break;
+        const dd=(r[hc] instanceof Date||typeof r[hc]==='number')?xlDate(r[hc]):null;
+        const ord=n=>(n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+        const txt=dd?(dd.getDate()+ord(dd.getDate())+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][dd.getMonth()]+' '+dd.getFullYear()):String(r[hc]).trim().replace(/\s+/g,' ');
+        hist.push({date:txt,range:String(r[hc+1]).trim(),repo:pct(r[hc+2]),rrepo:r[hc+3]!=null?pct(r[hc+3]):'',show:true});}
+      const tm=x=>{const t=Date.parse(String(x.date).replace(/(\d)(st|nd|rd|th)\b/gi,'$1'));return isNaN(t)?null:t;};
+      if(hist.length&&hist.every(x=>tm(x)!=null))hist.sort((a,b)=>tm(b)-tm(a));   // newest first
+      if(hist.length)o.fomc=hist;}}
     // Full FOMC history: if the workbook has a sheet named "FOMC" (Date | Range | O/N Repo | O/N R/Repo) it replaces the short table above.
     {const fn=(wb.SheetNames||[]).find(n=>/fomc/i.test(n)&&n!==(find('globalmarket')||''));
      if(fn){const fr=S(fn),hist=[];
