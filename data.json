@@ -4211,11 +4211,6 @@
  },
  "gdpGrowth": [
   {
-   "period": "2026 - Q3",
-   "growth": null,
-   "show": true
-  },
-  {
    "period": "2026 - Q2",
    "growth": 4.2,
    "show": true
@@ -11450,658 +11445,658 @@
     ],
     "tbondOut": [
      {
-      "maturity": "46371",
+      "maturity": "2026-12-15",
       "isin": "LKB00326L151",
       "series": "11.25%2026A",
       "face": 219800,
       "show": true
      },
      {
-      "maturity": "46376",
+      "maturity": "2026-12-20",
       "isin": "LKB01026L206",
       "series": "05.00%2026A",
       "face": 9142.22,
       "show": true
      },
      {
-      "maturity": "46402",
+      "maturity": "2027-01-15",
       "isin": "LKB00827A151",
       "series": "11.40%2027A",
       "face": 232483.59,
       "show": true
      },
      {
-      "maturity": "46461",
+      "maturity": "2027-03-15",
       "isin": "LKK00427C155",
       "series": "12.00%09.00%2027A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "46508",
+      "maturity": "2027-05-01",
       "isin": "LKB00527E019",
       "series": "18.00%2027A",
       "face": 155671.27,
       "show": true
      },
      {
-      "maturity": "46553",
+      "maturity": "2027-06-15",
       "isin": "LKB01027F156",
       "series": "11.75%2027A",
       "face": 200582.61,
       "show": true
      },
      {
-      "maturity": "46583",
+      "maturity": "2027-07-15",
       "isin": "LKJ00427G159",
       "series": "01.00%2027A",
       "face": 72640.22,
       "show": true
      },
      {
-      "maturity": "46589",
+      "maturity": "2027-07-21",
       "isin": "LKB01027G212",
       "series": "11.00%2027A",
       "face": 5000,
       "show": true
      },
      {
-      "maturity": "46614",
+      "maturity": "2027-08-15",
       "isin": "LKB00827H156",
       "series": "07.80%2027A",
       "face": 49484.93,
       "show": true
      },
      {
-      "maturity": "46645",
+      "maturity": "2027-09-15",
       "isin": "LKB00527I150",
       "series": "20.00%2027A",
       "face": 167478.48,
       "show": true
      },
      {
-      "maturity": "46675",
+      "maturity": "2027-10-15",
       "isin": "LKB00827J152",
       "series": "10.30%2027A",
       "face": 222414.12,
       "show": true
      },
      {
-      "maturity": "46736",
+      "maturity": "2027-12-15",
       "isin": "LKB01027L154",
       "series": "11.25%2027A",
       "face": 202965.63,
       "show": true
      },
      {
-      "maturity": "46767",
+      "maturity": "2028-01-15",
       "isin": "LKB00628A153",
       "series": "18.00%2028A",
       "face": 87654.11,
       "show": true
      },
      {
-      "maturity": "46798",
+      "maturity": "2028-02-15",
       "isin": "LKB00428B156",
       "series": "10.75%2028B",
       "face": 230000,
       "show": true
      },
      {
-      "maturity": "46827",
+      "maturity": "2028-03-15",
       "isin": "LKB01028C151",
       "series": "10.75%2028A",
       "face": 246180.98,
       "show": true
      },
      {
-      "maturity": "46858",
+      "maturity": "2028-04-15",
       "isin": "LKK00528D158",
       "series": "12.00%09.00%2028A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "46874",
+      "maturity": "2028-05-01",
       "isin": "LKB01528E016",
       "series": "09.00%2028B",
       "face": 256168.34,
       "show": true
      },
      {
-      "maturity": "46935",
+      "maturity": "2028-07-01",
       "isin": "LKB01628G019",
       "series": "09.00%2028A",
       "face": 269855.03,
       "show": true
      },
      {
-      "maturity": "46949",
+      "maturity": "2028-07-15",
       "isin": "LKJ00428G157",
       "series": "01.00%2028A",
       "face": 52517,
       "show": true
      },
      {
-      "maturity": "46997",
+      "maturity": "2028-09-01",
       "isin": "LKB01528I017",
       "series": "11.50%2028A",
       "face": 252610.58,
       "show": true
      },
      {
-      "maturity": "47041",
+      "maturity": "2028-10-15",
       "isin": "LKB00428J159",
       "series": "11.00%2028A",
       "face": 225500,
       "show": true
      },
      {
-      "maturity": "47102",
+      "maturity": "2028-12-15",
       "isin": "LKB00528L152",
       "series": "11.50%2028B",
       "face": 266200,
       "show": true
      },
      {
-      "maturity": "47119",
+      "maturity": "2029-01-01",
       "isin": "LKB01529A012",
       "series": "13.00%2029A",
       "face": 29211.58,
       "show": true
      },
      {
-      "maturity": "47192",
+      "maturity": "2029-03-15",
       "isin": "LKK00629C156",
       "series": "12.40%7.5%5%2029A",
       "face": 99693.89,
       "show": true
      },
      {
-      "maturity": "47239",
+      "maturity": "2029-05-01",
       "isin": "LKB01529E014",
       "series": "13.00%2029B",
       "face": 36171.39,
       "show": true
      },
      {
-      "maturity": "47253",
+      "maturity": "2029-05-15",
       "isin": "LKK00629E152",
       "series": "12.00%09.00%2029A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "47284",
+      "maturity": "2029-06-15",
       "isin": "LKB00529F152",
       "series": "11.75%2029A",
       "face": 273461,
       "show": true
      },
      {
-      "maturity": "47314",
+      "maturity": "2029-07-15",
       "isin": "LKB00729G156",
       "series": "20.00%2029A",
       "face": 58056.88,
       "show": true
      },
      {
-      "maturity": "47314",
+      "maturity": "2029-07-15",
       "isin": "LKJ00629G150",
       "series": "01.00%2029A",
       "face": 72640.22,
       "show": true
      },
      {
-      "maturity": "47376",
+      "maturity": "2029-09-15",
       "isin": "LKB00629I154",
       "series": "11.00%2029A",
       "face": 235505,
       "show": true
      },
      {
-      "maturity": "47406",
+      "maturity": "2029-10-15",
       "isin": "LKB00529J154",
       "series": "10.35%2029A",
       "face": 290600,
       "show": true
      },
      {
-      "maturity": "47467",
+      "maturity": "2029-12-15",
       "isin": "LKB00529L150",
       "series": "11.00%2029B",
       "face": 291500,
       "show": true
      },
      {
-      "maturity": "47543",
+      "maturity": "2030-03-01",
       "isin": "LKB00530C017",
       "series": "09.50%2030A",
       "face": 243522,
       "show": true
      },
      {
-      "maturity": "47588",
+      "maturity": "2030-04-15",
       "isin": "LKK00730D150",
       "series": "12.40%7.5%5%2030A",
       "face": 99693.89,
       "show": true
      },
      {
-      "maturity": "47618",
+      "maturity": "2030-05-15",
       "isin": "LKB01530E152",
       "series": "11.00%2030A",
       "face": 253023.36,
       "show": true
      },
      {
-      "maturity": "47649",
+      "maturity": "2030-06-15",
       "isin": "LKK00730F155",
       "series": "12.00%09.00%2030A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "47665",
+      "maturity": "2030-07-01",
       "isin": "LKB00530G018",
       "series": "09.75%2030A",
       "face": 259157,
       "show": true
      },
      {
-      "maturity": "47679",
+      "maturity": "2030-07-15",
       "isin": "LKJ00630G158",
       "series": "01.00%2030A",
       "face": 52517,
       "show": true
      },
      {
-      "maturity": "47696",
+      "maturity": "2030-08-01",
       "isin": "LKB00530H016",
       "series": "10.00%2030A",
       "face": 187000,
       "show": true
      },
      {
-      "maturity": "47771",
+      "maturity": "2030-10-15",
       "isin": "LKB00730J158",
       "series": "11.00%2030B",
       "face": 310755,
       "show": true
      },
      {
-      "maturity": "47863",
+      "maturity": "2031-01-15",
       "isin": "LKK00831A152",
       "series": "12.00%09.00%2031A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "47880",
+      "maturity": "2031-02-01",
       "isin": "LKB00531B017",
       "series": "11.60%2031A",
       "face": 99000,
       "show": true
      },
      {
-      "maturity": "47922",
+      "maturity": "2031-03-15",
       "isin": "LKB01231C151",
       "series": "11.25%2031A",
       "face": 274731.42,
       "show": true
      },
      {
-      "maturity": "47983",
+      "maturity": "2031-05-15",
       "isin": "LKB00931E153",
       "series": "18.00%2031A",
       "face": 29192.62,
       "show": true
      },
      {
-      "maturity": "47983",
+      "maturity": "2031-05-15",
       "isin": "LKK00831E154",
       "series": "12.40%7.5%5%2031A",
       "face": 99693.89,
       "show": true
      },
      {
-      "maturity": "48044",
+      "maturity": "2031-07-15",
       "isin": "LKJ00831G152",
       "series": "01.00%2031A",
       "face": 72640.22,
       "show": true
      },
      {
-      "maturity": "48183",
+      "maturity": "2031-12-01",
       "isin": "LKB01031L016",
       "series": "12.00%2031A",
       "face": 214629.05,
       "show": true
      },
      {
-      "maturity": "48214",
+      "maturity": "2032-01-01",
       "isin": "LKB02032A016",
       "series": "08.00%2032A",
       "face": 163037.81,
       "show": true
      },
      {
-      "maturity": "48259",
+      "maturity": "2032-02-15",
       "isin": "LKK00932B156",
       "series": "12.00%09.00%2032A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "48380",
+      "maturity": "2032-06-15",
       "isin": "LKK00932F157",
       "series": "12.40%7.5%5%2032A",
       "face": 99693.89,
       "show": true
      },
      {
-      "maturity": "48396",
+      "maturity": "2032-07-01",
       "isin": "LKB01032G014",
       "series": "18.00%2032A",
       "face": 96222.02,
       "show": true
      },
      {
-      "maturity": "48410",
+      "maturity": "2032-07-15",
       "isin": "LKJ00832G150",
       "series": "01.00%2032A",
       "face": 52517,
       "show": true
      },
      {
-      "maturity": "48488",
+      "maturity": "2032-10-01",
       "isin": "LKB02032J017",
       "series": "09.00%2032A",
       "face": 289444.71,
       "show": true
      },
      {
-      "maturity": "48563",
+      "maturity": "2032-12-15",
       "isin": "LKB00832L158",
       "series": "11.50%2032A",
       "face": 220846,
       "show": true
      },
      {
-      "maturity": "48594",
+      "maturity": "2033-01-15",
       "isin": "LKB01533A154",
       "series": "11.20%2033A",
       "face": 315900,
       "show": true
      },
      {
-      "maturity": "48594",
+      "maturity": "2033-01-15",
       "isin": "LKK01033A154",
       "series": "12.40%7.5%5%2033A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "48653",
+      "maturity": "2033-03-15",
       "isin": "LKK01033C150",
       "series": "12.00%09.00%2033A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "48731",
+      "maturity": "2033-06-01",
       "isin": "LKB02033F013",
       "series": "09.00%2033A",
       "face": 273994,
       "show": true
      },
      {
-      "maturity": "48761",
+      "maturity": "2033-07-01",
       "isin": "LKB02033G011",
       "series": "13.25%2033A",
       "face": 23511.76,
       "show": true
      },
      {
-      "maturity": "48775",
+      "maturity": "2033-07-15",
       "isin": "LKJ01033G154",
       "series": "01.00%2033A",
       "face": 72640.22,
       "show": true
      },
      {
-      "maturity": "48884",
+      "maturity": "2033-11-01",
       "isin": "LKB02033K013",
       "series": "09.00%2033B",
       "face": 247561,
       "show": true
      },
      {
-      "maturity": "48945",
+      "maturity": "2034-01-01",
       "isin": "LKB02034A012",
       "series": "13.25%2034A",
       "face": 77858.98,
       "show": true
      },
      {
-      "maturity": "48990",
+      "maturity": "2034-02-15",
       "isin": "LKK01134B158",
       "series": "12.40%7.5%5%2034A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "49049",
+      "maturity": "2034-04-15",
       "isin": "LKK01134D154",
       "series": "12.00%09.00%2034A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "49110",
+      "maturity": "2034-06-15",
       "isin": "LKB00934F154",
       "series": "10.75%2034A",
       "face": 264519,
       "show": true
      },
      {
-      "maturity": "49140",
+      "maturity": "2034-07-15",
       "isin": "LKJ01034G152",
       "series": "01.00%2034A",
       "face": 52514.86,
       "show": true
      },
      {
-      "maturity": "49202",
+      "maturity": "2034-09-15",
       "isin": "LKB01534I155",
       "series": "10.25%2034A",
       "face": 247800,
       "show": true
      },
      {
-      "maturity": "49232",
+      "maturity": "2034-10-15",
       "isin": "LKB00934J156",
       "series": "11.70%2034A",
       "face": 143000,
       "show": true
      },
      {
-      "maturity": "49383",
+      "maturity": "2035-03-15",
       "isin": "LKB02035C155",
       "series": "11.50%2035A",
       "face": 269065,
       "show": true
      },
      {
-      "maturity": "49383",
+      "maturity": "2035-03-15",
       "isin": "LKK01235C151",
       "series": "12.40%7.5%5%2035A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "49444",
+      "maturity": "2035-05-15",
       "isin": "LKK01235E157",
       "series": "12.00%09.00%2035A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "49475",
+      "maturity": "2035-06-15",
       "isin": "LKB01035F159",
       "series": "10.70%2035A",
       "face": 249324,
       "show": true
      },
      {
-      "maturity": "49749",
+      "maturity": "2036-03-15",
       "isin": "LKJ01236C152",
       "series": "0.50%2036A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "49780",
+      "maturity": "2036-04-15",
       "isin": "LKK01336D155",
       "series": "12.40%7.5%5%2036A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "49841",
+      "maturity": "2036-06-15",
       "isin": "LKK01336F150",
       "series": "12.00%09.00%2036A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "49902",
+      "maturity": "2036-08-15",
       "isin": "LKB01136H151",
       "series": "10.85%2036A",
       "face": 178620,
       "show": true
      },
      {
-      "maturity": "50055",
+      "maturity": "2037-01-15",
       "isin": "LKK01437A157",
       "series": "12.00%09.00%2037A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "50175",
+      "maturity": "2037-05-15",
       "isin": "LKK01437E159",
       "series": "12.40%7.5%5%2037A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "50222",
+      "maturity": "2037-07-01",
       "isin": "LKB01237G019",
       "series": "10.75%2037A",
       "face": 282963,
       "show": true
      },
      {
-      "maturity": "50298",
+      "maturity": "2037-09-15",
       "isin": "LKJ01337I155",
       "series": "0.50%2037A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "50451",
+      "maturity": "2038-02-15",
       "isin": "LKK01538B150",
       "series": "12.00%09.00%2038A",
       "face": 267038.49,
       "show": true
      },
      {
-      "maturity": "50571",
+      "maturity": "2038-06-15",
       "isin": "LKK01538F151",
       "series": "12.40%7.5%5%2038A",
       "face": 348928.63,
       "show": true
      },
      {
-      "maturity": "50663",
+      "maturity": "2038-09-15",
       "isin": "LKJ01438I151",
       "series": "0.50%2038A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "50997",
+      "maturity": "2039-08-15",
       "isin": "LKB02039H156",
       "series": "10.50%2039A",
       "face": 65000,
       "show": true
      },
      {
-      "maturity": "51028",
+      "maturity": "2039-09-15",
       "isin": "LKJ01539I156",
       "series": "0.50%2039A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "51394",
+      "maturity": "2040-09-15",
       "isin": "LKJ01640I152",
       "series": "0.50%2040A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "51502",
+      "maturity": "2041-01-01",
       "isin": "LKB02541A016",
       "series": "12.00%2041A",
       "face": 29870,
       "show": true
      },
      {
-      "maturity": "51759",
+      "maturity": "2041-09-15",
       "isin": "LKJ01741I158",
       "series": "0.50%2041A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "52124",
+      "maturity": "2042-09-15",
       "isin": "LKJ01842I154",
       "series": "0.50%2042A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "52383",
+      "maturity": "2043-06-01",
       "isin": "LKB03043F011",
       "series": "09.00%2043A",
       "face": 3133.25,
       "show": true
      },
      {
-      "maturity": "52489",
+      "maturity": "2043-09-15",
       "isin": "LKJ01943I150",
       "series": "0.50%2043A",
       "face": 19466.08,
       "show": true
      },
      {
-      "maturity": "52597",
+      "maturity": "2044-01-01",
       "isin": "LKB03044A010",
       "series": "13.50%2044A",
       "face": 10969.85,
       "show": true
      },
      {
-      "maturity": "52749",
+      "maturity": "2044-06-01",
       "isin": "LKB03044F019",
       "series": "13.50%2044B",
       "face": 77861.76,
       "show": true
      },
      {
-      "maturity": "53022",
+      "maturity": "2045-03-01",
       "isin": "LKB03045C013",
       "series": "12.50%2045A",
       "face": 10058,
