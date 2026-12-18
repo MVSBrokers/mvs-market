@@ -1712,6 +1712,7 @@ function getKeyEvents(d){
 }
 function parseEventDate(s){
   s=String(s||"").trim();if(!s)return null;
+  if(/^\d{5}(\.\d+)?$/.test(s)&&+s>40000&&+s<60000){const t=new Date(Math.round((+s-25569)*864e5));return new Date(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());}   // Excel serial number
   let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);                       // YYYY-MM-DD
   if(m)return new Date(+m[1],+m[2]-1,+m[3]);
   m=s.match(/^(\d{1,2})(?:\s*-\s*\d{1,2})?[.\/-](\d{1,2})[.\/-](\d{4})/); // DD.MM.YYYY / DD/MM/YYYY (range -> first day)
@@ -2352,7 +2353,7 @@ function renderExtras(d){
   set('dyn-secondary',(d.bondSecondary||[]).filter(s=>s.show!==false).map((s,i)=>`<tr style="background:${i%2?'rgba(13,30,56,.4)':'transparent'}"><td style="padding:3px 10px;color:#d4e4f4;white-space:nowrap">${fmtMatDate(s.maturity)}</td><td style="padding:3px 10px;text-align:right;color:#6dd4a0;font-weight:600">${fmt2(s.bid)}</td><td style="padding:3px 10px;text-align:right;color:#4da3e8;font-weight:600">${fmt2(s.ask)}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:#5a7a9a;font-style:italic;padding:12px">Not published yet</td></tr>');
   // Announcement: auction schedules + outstanding (next auction highlighted)
   {const _MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-   const isoShort=s=>{const m=String(s||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?((+m[3])+' '+_MON[+m[2]-1]+' '+m[1]):(s?escHtml(s):'—');};
+   const isoShort=s=>{s=String(s||'').trim();if(/^\d{5}(\.\d+)?$/.test(s)&&+s>40000&&+s<60000){const t=new Date(Math.round((+s-25569)*864e5));s=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}const m=String(s||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?((+m[3])+' '+_MON[+m[2]-1]+' '+m[1]):(s?escHtml(s):'—');};
    const nb=nextAuctionDate(d.billAuctions),nbo=nextAuctionDate(d.bondAuctions);
    const daysTo=iso=>{const dt=parseEventDate(iso);if(!dt)return null;const t=slToday();dt.setHours(0,0,0,0);return Math.round((dt-t)/86400000);};
    const cdTxt=n=>n==null?'':(n<0?Math.abs(n)+' days ago':n===0?'Today':n===1?'Tomorrow (1 day)':'in '+n+' days');
