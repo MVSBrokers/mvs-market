@@ -3391,42 +3391,42 @@
  "fxSummary": [
   {
    "tenor": "SPOT",
-   "volume": 11.5,
-   "wa": 333.4048
+   "volume": 22,
+   "wa": 333.2605
   },
   {
    "tenor": "TOM",
-   "volume": 20.5,
-   "wa": 333.4302
+   "volume": 1,
+   "wa": 333.155
   },
   {
    "tenor": "CASH",
-   "volume": 17.5,
-   "wa": 333.4211
+   "volume": 2.5,
+   "wa": 333.166
   },
   {
    "tenor": "Sub Total",
-   "volume": 49.5,
+   "volume": 25.5,
    "wa": null
   },
   {
-   "tenor": "2W",
-   "volume": 5.5,
-   "wa": 334.1082
+   "tenor": "1W",
+   "volume": 3.5,
+   "wa": 333.5593
   },
   {
-   "tenor": "1M",
-   "volume": 24,
-   "wa": 334.8273
+   "tenor": "2M",
+   "volume": 0.1,
+   "wa": 336
   },
   {
    "tenor": "Sub Total (Forwards)",
-   "volume": 29.5,
+   "volume": 3.6,
    "wa": null
   },
   {
    "tenor": "Grand Total",
-   "volume": 79,
+   "volume": 29.1,
    "wa": null
   }
  ],
