@@ -1540,7 +1540,8 @@ function parseWorkbook(wb,XLSX){
   // "anything ≤1 must be a fraction, multiply by 100" heuristic would wrongly turn a genuine 0.2%
   // into 20% — this formatter takes the typed number at face value instead.
   const pctLiteral=v=>{if(v==null||v==="")return"";let n=parseFloat(String(v).replace('%',''));if(isNaN(n))return String(v);return n.toFixed(2).replace(/\.00$/,'.0')+"%";};
-  const toISO=s=>{s=String(s).trim();const m=s.match(/^(\d{1,2})(?:-\d{1,2})?[.\-/](\d{1,2})[.\-/](\d{4})/);return m?(m[3]+"-"+String(m[2]).padStart(2,'0')+"-"+String(m[1]).padStart(2,'0')):s;};
+  const toISO=s=>{s=String(s).trim();if(/^\d{5}(\.\d+)?$/.test(s)&&+s>40000&&+s<60000){const t=new Date(Math.round((+s-25569)*864e5));return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}   // Excel date stored as a plain number
+    const m=s.match(/^(\d{1,2})(?:-\d{1,2})?[.\-/](\d{1,2})[.\-/](\d{4})/);return m?(m[3]+"-"+String(m[2]).padStart(2,'0')+"-"+String(m[1]).padStart(2,'0')):s;};
   // Date-ordered series: if rows were pasted/moved out of order in Excel, the dashboard chart (and its
   // "Latest" box = last point) would follow the sheet order. Sort by the real date (incl. year) so the
   // series always runs oldest -> newest. Left untouched if any date can't be read.
