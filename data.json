@@ -9401,23 +9401,23 @@
     "callMarket": {
      "min": 8.8,
      "max": 9.15,
-     "wa": 9.12,
-     "vol": 27.05
+     "wa": 9.11,
+     "vol": 21.03
     },
     "repoMarket": {
-     "min": 9.2,
-     "max": 9.25,
-     "wa": 9.23,
-     "vol": 58.28
+     "min": 9.15,
+     "max": 9.24,
+     "wa": 9.22,
+     "vol": 63.06
     },
     "windows": {
      "sdf": {
-      "cur": 160.31,
-      "prev": 150.9
+      "cur": 132.5,
+      "prev": 160.31
      },
      "slf": {
-      "cur": 0.1,
-      "prev": 0
+      "cur": 15,
+      "prev": 0.1
      }
     },
     "liquidity": {
@@ -9659,7 +9659,8 @@
       "15 Dec",
       "16 Dec",
       "17 Dec",
-      "18 Dec"
+      "18 Dec",
+      "21 Dec"
      ],
      "values": [
       128.14,
@@ -9899,10 +9900,11 @@
       275.65,
       298.74,
       290.9,
-      295.7
+      295.7,
+      267.5
      ],
-     "current": 295.7,
-     "previous": 290.9,
+     "current": 267.5,
+     "previous": 295.7,
      "net": [
       128.14,
       134.48,
@@ -10141,7 +10143,8 @@
       330.65,
       333.74,
       335.9,
-      350.7
+      350.7,
+      322.5
      ],
      "term": [
       0,
@@ -10381,6 +10384,7 @@
       55,
       35,
       45,
+      55,
       55
      ]
     }
@@ -10391,29 +10395,29 @@
    "values": {
     "repoOvernight": [
      {
-      "date": "18 Dec 2026",
+      "date": "21 Dec 2026",
       "repoOffered": 150,
       "reverseRepoOffered": null,
-      "received": 135.5,
-      "accepted": 135.5,
-      "minRate": 8.53,
-      "maxRate": 8.8,
-      "waYield": 8.69,
+      "received": 167,
+      "accepted": 150,
+      "minRate": 8.55,
+      "maxRate": 8.89,
+      "waYield": 8.84,
       "show": true
      }
     ],
     "repoOMO": [
      {
-      "auction": "18 Dec 2026",
-      "settlement": "21 Dec 2026",
+      "auction": "21 Dec 2026",
+      "settlement": "22 Dec 2026",
       "repoOffered": 20,
       "reverseOffered": null,
-      "received": 0,
-      "accepted": 0,
-      "minRate": 0,
-      "maxRate": 0,
-      "waYield": 0,
-      "maturity": "4 Jan 2027",
+      "received": 14,
+      "accepted": 10,
+      "minRate": 9.35,
+      "maxRate": 9.37,
+      "waYield": 9.36,
+      "maturity": "5 Jan 2027",
       "tenure": 14,
       "show": true
      }
