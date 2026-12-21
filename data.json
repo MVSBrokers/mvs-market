@@ -8007,7 +8007,7 @@
    "auction": "2026-12-22",
    "settle": "2026-12-28",
    "tenor": "91 Days, 182 Days and 364 Days",
-   "amount": null,
+   "amount": 60,
    "show": true
   },
   {
@@ -9373,7 +9373,7 @@
  "fxVolDate": "",
  "secondaryDate": "",
  "newsLink": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
- "billAucLink": "",
+ "billAucLink": "https://www.treasury.gov.lk/api/file/c5c6baf9-c1b6-4ca5-93d5-95fa8754fef5",
  "bondAucLink": "",
  "bondTransVolLink": "https://www.treasury.gov.lk/api/file/ab37bf5f-6498-4377-8b96-15df1c55895a",
  "bondTransVolLinkDate": "17th December  2026",
