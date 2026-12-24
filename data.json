@@ -3465,57 +3465,47 @@
  "fxSummary": [
   {
    "tenor": "SPOT",
-   "volume": 5.25,
-   "wa": 333.381
+   "volume": 27,
+   "wa": 333.5
   },
   {
    "tenor": "TOM",
-   "volume": 2,
-   "wa": 333.28
+   "volume": 1,
+   "wa": 333.37
   },
   {
    "tenor": "CASH",
-   "volume": 13,
-   "wa": 333.2342
+   "volume": 4.7,
+   "wa": 333.3489
   },
   {
    "tenor": "Sub Total",
-   "volume": 20.25,
+   "volume": 32.7,
    "wa": null
   },
   {
-   "tenor": "1W",
+   "tenor": "S+1",
+   "volume": 3.5,
+   "wa": 333.5643
+  },
+  {
+   "tenor": "S+2",
+   "volume": 1,
+   "wa": 333.644
+  },
+  {
+   "tenor": "S+3",
    "volume": 3,
-   "wa": 333.5867
-  },
-  {
-   "tenor": "2W",
-   "volume": 1,
-   "wa": 333.87
-  },
-  {
-   "tenor": "3W",
-   "volume": 1,
-   "wa": 334.13
-  },
-  {
-   "tenor": "1M",
-   "volume": 10,
-   "wa": 334.8041
-  },
-  {
-   "tenor": "3M",
-   "volume": 0.19,
-   "wa": 336.5
+   "wa": 333.67
   },
   {
    "tenor": "Sub Total (Forwards)",
-   "volume": 15.19,
+   "volume": 7.5,
    "wa": null
   },
   {
    "tenor": "Grand Total",
-   "volume": 35.44,
+   "volume": 40.2,
    "wa": null
   }
  ],
@@ -9549,15 +9539,6 @@
    "Month",
    "Reserve (USD Mn)"
   ]
- },
- "cutoffOverride": {
-  "Money & Repo Market": true,
-  "Money & Repo Market — Repo Auctions": true,
-  "Treasury Bill": true,
-  "Treasury Bond Yield (%)": true,
-  "USD/LKR Foreign Exchange": true,
-  "Value Dates": true,
-  "CBSL Holdings of Government Securities": true
  },
  "cutoffSnapshot": {
   "Money & Repo Market": {
