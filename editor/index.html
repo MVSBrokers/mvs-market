@@ -95,6 +95,45 @@ code{background:#081424;padding:1px 6px;border-radius:4px;color:#c8a84b;font-siz
 .hdr-cols{display:flex;flex-wrap:wrap;gap:10px}
 .hdr-col{display:flex;flex-direction:column;min-width:130px;flex:1}
 .hdr-lbl{font-size:9px;color:#7a93b4;margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px}
+.de-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.de-bar input[type=date]{width:150px}
+.de-chk{display:flex;align-items:center;gap:6px;margin:0 6px 8px;color:#9fb6d4;cursor:pointer}
+.de-chk input{width:auto}
+.de-bar button{margin-bottom:0}
+.de-tbl td{vertical-align:middle}
+.de-tbl .de-sec td{background:#0d1e38;color:#c8a84b;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+.de-tbl td.de-lbl{color:#eaf2fb;font-weight:600;white-space:nowrap}
+.de-tbl td.de-last{color:#7fa3c8;white-space:nowrap}
+.de-tbl input.de-v{min-width:130px;font-weight:700;color:#c8a84b;background:#081a30;border-color:#27527f}
+.de-tbl input.de-v:focus{outline:2px solid #c8a84b;background:#0c2342}
+.de-tbl input.de-d{min-width:122px}
+.de-tbl tr.de-filled input.de-v{border-color:#1f7a4d;background:#0d2a22}
+.de-tbl tr.de-applied td.de-lbl:after{content:" ✓ applied";color:#6dd4a0;font-size:10px;font-weight:400}
+.de-up{color:#6dd4a0}.de-dn{color:#e8917a}
+.de-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.de-bar input[type=date]{width:150px}
+.sec-foot,.sec-head .right{display:none!important}
+.ed-tbl tr.nr-row td{background:#1a1704;border-top:2px solid #c8a84b}
+.ed-tbl tr.nr-row input{background:#241f08;border-color:#8a7430;color:#f1d98a;font-weight:700}
+.ed-tbl tr.nr-row input:focus{outline:2px solid #c8a84b}
+.ed-tbl tr.nr-row td.nr-lbl{color:#c8a84b;font-size:10px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.tbl-cap{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#7fa3c8;margin:2px 0 4px}
+.tbl-cap a{color:#4da3e8;cursor:pointer;text-decoration:underline}
+.tbl-cap .okd{color:#6dd4a0}.tbl-cap .stl{color:#e0b552}
+input[data-blank]::placeholder{color:#6f8fb3;opacity:1}
+input[data-blank]{border-style:dashed}
+.ed-scroll[data-sk]{max-height:none!important;overflow:auto}
+#de-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px}
+#de-nav .pg-row{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+#de-nav .pg.grp{background:#10294a;border-color:#2a5385;font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+#de-nav .pg-g{flex-basis:100%;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4da3e8;margin-top:6px}
+#de-nav .pg{background:#0d1e38;border:1px solid #1d3a5e;color:#9fb6d4;border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer}
+#de-nav .pg:hover{border-color:#4da3e8;color:#fff}
+#de-nav .pg.on{background:#c8a84b;border-color:#c8a84b;color:#0b1d3a;font-weight:700}
+.de-pgbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 10px}
+#sections .sec-group-hdr{display:none}
+#sections .sec .sec-body{display:block!important}
+#sections .sec .sec-head{cursor:default}
 </style></head>
 <body>
 <h1>MVS Market Data — Editor</h1>
@@ -135,7 +174,6 @@ code{background:#081424;padding:1px 6px;border-radius:4px;color:#c8a84b;font-siz
   <div class="row">
     <button class="btn-blue" onclick="document.getElementById('xl-input').click()">⬆ Import MarketData.xlsx</button>
     <input type="file" id="xl-input" accept=".xlsx,.xls" style="display:none" onchange="importExcel(event)">
-    <button class="btn-gold" id="watch-btn" onclick="toggleWatch()">🔗 Link Excel (auto-watch)</button>
     <button class="btn-red" onclick="clearAll()">✕ Clear All Data</button>
     <button class="btn-ghost" onclick="loadPublished()">↻ Reload Published</button>
   </div>
@@ -149,15 +187,21 @@ code{background:#081424;padding:1px 6px;border-radius:4px;color:#c8a84b;font-siz
   <div class="fresh-grid" id="freshness"><div class="hint">Import the Excel to check which sections are up to date for today's Sri Lankan / US working day.</div></div>
 </div>
 
-<!-- 4 SECTIONS -->
+<!-- 4 DATA ENTRY (all sections) -->
 <div class="card">
-  <h2>4 · Sections — edit &amp; publish</h2>
-  <div class="bulkbar row">
-    <button class="btn-green" onclick="publishKeys('all')">🚀 Publish ALL sections</button>
-    <button class="btn-ghost btn-sm" onclick="toggleAll(true)">Expand all</button>
-    <button class="btn-ghost btn-sm" onclick="toggleAll(false)">Collapse all</button>
-    <span class="hint" id="sections-hint">Import an Excel to load sections.</span>
+  <h2>4 · Data Entry — all sections</h2>
+  <div class="de-bar">
+    <div><label>Entry date (Sri Lanka)</label><input type="date" id="de-date" oninput="deDateChanged()"></div>
+    <button class="btn-green" onclick="deApplyPublish()">🚀 Apply &amp; Publish</button>
+    <button class="btn-blue" onclick="deApplyOnly()">✔ Apply to editor only</button>
+    <button class="btn-gold" onclick="deExport()">⬇ Download as Excel</button>
+    <button class="btn-ghost btn-sm" onclick="deClear()">Clear typed entries</button>
   </div>
+  <div class="hint" id="de-status" style="margin:6px 0 2px"></div>
+  <div class="hint" id="sections-hint" style="margin-bottom:8px">Import an Excel (or Reload Published) to load the tables.</div>
+  <div id="de-nav"></div>
+  <div class="de-pgbar"><button type="button" class="btn-ghost btn-sm" id="de-prev" onclick="deStep(-1)">◀ Previous section</button><span id="de-pgno" class="hint"></span><button type="button" class="btn-ghost btn-sm" id="de-next" onclick="deStep(1)">Next section ▶</button></div>
+  <div class="hint" style="margin-bottom:8px">Each section is its own page. You only see the last update and <b style="color:#c8a84b">today's blank row</b> (date already filled) — just type the values. Auto-saved as you type. Keys: <b>Enter / ↓ / ↑ / ← / →</b> move between cells, <b>Tab</b> goes to the next cell, and you can <b>paste</b> cells copied from Excel (rows and columns).</div>
   <div id="sections"></div>
 </div>
 
@@ -791,6 +835,9 @@ function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function inp(path,val,kind){return `<input class="ed" data-path="${escAttr(path)}" data-kind="${kind}" value="${escAttr(val)}">`;}
 function renderNode(value,path){
+  if((value===null||value===undefined||typeof value==='string'||typeof value==='number')&&deSnapNow(path)){
+    const kind=typeof value==='number'?'num':(value==null?'null':'str');
+    return '<input class="ed" data-path="'+escAttr(path)+'" data-kind="'+kind+'" data-blank="1" value="" placeholder="'+escAttr(value==null?'':value)+'" onkeydown="deKey(event,this)" onpaste="dePaste(event,this)">';}
   if(value===null||value===undefined)return inp(path,'','null');
   if(typeof value==='boolean')return `<input type="checkbox" class="ed" data-path="${escAttr(path)}" data-kind="bool" ${value?'checked':''} title="Tick = show on dashboard">`;
   if(typeof value!=='object')return inp(path,value,typeof value==='number'?'num':'str');
@@ -798,9 +845,11 @@ function renderNode(value,path){
     if(value.length===0)return '<span class="muted">(empty)</span>';
     if(value.every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
       const cols=[...new Set(value.flatMap(o=>Object.keys(o)))];
-      let h='<div class="ed-scroll" data-sk="'+escAttr(path)+'"><table class="ed-tbl"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'<th></th></tr></thead><tbody>';
-      value.forEach((o,i)=>{h+='<tr>'+cols.map(c=>`<td>${renderNode(o[c],path+'.'+i+'.'+c)}</td>`).join('')+`<td><button type="button" class="row-del" onclick="rowDel('${path}',${i})" title="Delete this row">✕</button></td></tr>`;});
-      return h+'</tbody></table></div><button type="button" class="row-add" onclick="rowAdd(\''+path+'\')">+ Add row</button>';
+      const _n=value.length,_st=(DE.all[path]||_n<=1)?0:_n-1;
+      const _dc=cols.find(deIsDateCol),_last=_dc?value[_n-1][_dc]:null;
+      let h=deCap(path,_n,_n-_st,_last,path.split('.')[0],'rows')+'<div class="ed-scroll" data-sk="'+escAttr(path)+'"><table class="ed-tbl"><thead><tr><th></th>'+cols.map(c=>`<th>${c}</th>`).join('')+'<th></th></tr></thead><tbody>';
+      value.forEach((o,i)=>{if(i<_st)return;h+='<tr><td style="color:#5a7a9a">'+(i+1)+'</td>'+cols.map(c=>`<td>${renderNode(o[c],path+'.'+i+'.'+c)}</td>`).join('')+`<td><button type="button" class="row-del" onclick="rowDel('${path}',${i})" title="Delete this row">✕</button></td></tr>`;});
+      return h+deNewRow(path,cols,'rows')+'</tbody></table></div>';
     }
     return '<div class="ed-arr">'+value.map((x,i)=>renderNode(x,path+'.'+i)).join('')+'</div>';
   }
@@ -809,10 +858,11 @@ function renderNode(value,path){
   if(arrKeys.length>=1&&arrKeys.every(k=>value[k].length===value[arrKeys[0]].length)&&value[arrKeys[0]].length>3){
     const scalarKeys=keys.filter(k=>!arrKeys.includes(k));let h='';
     if(scalarKeys.length)h+='<div class="ed-fields">'+scalarKeys.map(k=>`<div><label>${k}</label>${renderNode(value[k],path+'.'+k)}</div>`).join('')+'</div>';
-    h+='<div class="ed-scroll" data-sk="'+escAttr(path)+'"><table class="ed-tbl"><thead><tr><th>#</th>'+arrKeys.map(k=>`<th>${k}</th>`).join('')+'<th></th></tr></thead><tbody>';
-    const n=value[arrKeys[0]].length;
-    for(let i=0;i<n;i++){h+=`<tr><td style="color:#5a7a9a">${i+1}</td>`+arrKeys.map(k=>`<td>${renderNode(value[k][i],path+'.'+k+'.'+i)}</td>`).join('')+`<td><button type="button" class="row-del" onclick="rowDelP('${path}',${i})" title="Delete this row">✕</button></td></tr>`;}
-    return h+'</tbody></table></div><button type="button" class="row-add" onclick="rowAddP(\''+path+'\')">+ Add row</button>';
+    const n=value[arrKeys[0]].length,_st=(DE.all[path]||n<=1)?0:n-1;
+    h+=deCap(path,n,n-_st,(value.labels||[])[n-1],path.split('.')[0],'series');
+    h+='<div class="ed-scroll" data-sk="'+escAttr(path)+'"><table class="ed-tbl"><thead><tr><th>#</th>'+arrKeys.map(k=>`<th>${k==='labels'?'Date':k}</th>`).join('')+'<th></th></tr></thead><tbody>';
+    for(let i=_st;i<n;i++){h+=`<tr><td style="color:#5a7a9a">${i+1}</td>`+arrKeys.map(k=>`<td>${renderNode(value[k][i],path+'.'+k+'.'+i)}</td>`).join('')+`<td><button type="button" class="row-del" onclick="rowDelP('${path}',${i})" title="Delete this row">✕</button></td></tr>`;}
+    return h+deNewRow(path,arrKeys,'series')+'</tbody></table></div>';
   }
   return '<div class="ed-fields">'+keys.map(k=>{
     const v=value[k];
@@ -824,7 +874,7 @@ function liqNetSummary(){
   const L=(LOADED&&LOADED.liquidity)||{},lb=L.labels||[],v=L.values||[],n=L.net||[],t=L.term||[];
   const f=x=>(x==null||isNaN(x))?'—':(+x).toFixed(2);
   const hasNet=n.some(x=>x!=null);
-  if(!lb.length)return '';
+  return '';
   if(!hasNet)return '<div class="ed-sub" style="border-color:#e8917a"><div class="ed-sub-t" style="color:#e8917a">Net Liquidity — not calculated</div><div style="font-size:11px;color:#9fb6d4">The repo auction table (Auction Type … Amt. Accepted) was not found in the imported workbook, so only Liquidity is published. Paste the table into the Money Market sheet and import again.</div></div>';
   let h='<div class="ed-sub"><div class="ed-sub-t" style="color:#6dd4a0">Net Liquidity — latest 8 dates (calculated from the repo table)</div><div class="ed-scroll"><table class="ed-tbl"><thead><tr><th>Date</th><th>Liquidity</th><th>Term repo</th><th>Net Liquidity</th></tr></thead><tbody>';
   for(let i=lb.length-1,c=0;i>=0&&c<8;i--,c++)h+='<tr><td>'+lb[i]+'</td><td>'+f(v[i])+'</td><td>'+f(t[i])+'</td><td style="color:#c8a84b;font-weight:700">'+f(n[i])+'</td></tr>';
@@ -844,7 +894,7 @@ function renderSections(){
   const openIds=[...document.querySelectorAll('#sections .sec.open')].map(el=>el.id);
   const sy=window.scrollY;
   const _tblScroll={};document.querySelectorAll('#sections .ed-scroll[data-sk]').forEach(el=>{_tblScroll[el.getAttribute('data-sk')]=el.scrollTop;});
-  document.getElementById('sections-hint').textContent='Click a section to edit. Each has its own publish button.';
+  document.getElementById('sections-hint').textContent='Click a section to open its table. Use “Apply & Publish” above when you are done.';
   const host=document.getElementById('sections');
   let _lastGroup='';
   host.innerHTML=SECTIONS.map(sec=>{
@@ -1130,6 +1180,7 @@ async function handleBondTxnXlsUpload(input){
 function applyEdits(){
   document.querySelectorAll('#sections input.ed').forEach(el=>{
     const p=el.getAttribute('data-path'),kind=el.getAttribute('data-kind');
+    if(el.hasAttribute('data-blank')&&el.value.trim()==='')return;   // snapshot cell left blank → keep the last value
     if(!p)return;   // skip inputs with no data-path — avoids setByPath(LOADED,null,...) crashing the whole save/publish
     let v;
     if(kind==='bool'){v=el.checked;}
@@ -1719,11 +1770,18 @@ function parseWorkbook(wb,XLSX){
           if(tenor==null||String(tenor).trim()==='')continue;
           const amount=r[tenorCol+1],rate=r[tenorCol+2],timeRaw=r[tenorCol+3];
           let timeStr=null;
+          const hm=mins=>{mins=((Math.round(mins)%1440)+1440)%1440;return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');};
           if(timeRaw instanceof Date&&!isNaN(timeRaw.getTime())){
-            timeStr=String(timeRaw.getHours()).padStart(2,'0')+':'+String(timeRaw.getMinutes()).padStart(2,'0');
+            // times saved in Excel come through as a Date near 1899/1900 — round to the nearest minute
+            timeStr=hm(timeRaw.getHours()*60+timeRaw.getMinutes()+timeRaw.getSeconds()/60);
+          }else if(typeof timeRaw==='number'&&isFinite(timeRaw)){
+            // time stored as a plain number (fraction of a day, e.g. 0.6667 = 16:00)
+            timeStr=hm((timeRaw-Math.floor(timeRaw))*1440);
           }else if(timeRaw!=null){
-            const tm=String(timeRaw).trim().match(/^(\d{1,2}):(\d{2})/);
-            if(tm)timeStr=tm[1].padStart(2,'0')+':'+tm[2];
+            const tx=String(timeRaw).trim();
+            const tm=tx.match(/^(\d{1,2})\s*[:.hH]\s*(\d{2})(?:\s*[:.]\s*\d{2})?\s*([AaPp])?\.?[Mm]?\.?/);
+            if(tm){let h=+tm[1];const ap=(tm[3]||'').toLowerCase();if(ap==='p'&&h<12)h+=12;if(ap==='a'&&h===12)h=0;timeStr=String(h).padStart(2,'0')+':'+tm[2];}
+            else if(/^\d{3,4}$/.test(tx)){timeStr=tx.padStart(4,'0').slice(0,2)+':'+tx.padStart(4,'0').slice(2);}
           }
           fxIntraday.push({tenor:String(tenor).trim(),amount:num(amount),rate:num(rate),time:timeStr,show:true});
         }
@@ -1899,6 +1957,164 @@ showBadge();
 }catch(e){}})();
 // Keep freshness live — recompute every 5 minutes so status updates without re-importing
 setInterval(()=>{try{const f=localStorage.getItem('mvs_editor_freshness');if(f){const ck=JSON.parse(f);if(Array.isArray(ck)&&ck.length)renderFreshness(recomputeChecks(ck));}}catch(e){}},5*60*1000);
+
+// ═══ DATA ENTRY (Excel-style tables, new row for today) ═══════════════
+const DE_KEY='mvs_entry_pend_v2',DE_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DE_US=new Set(['global10y','wti','brent','murban','dxy','gold','sofr']);          // US-market series → last US working day
+const DE_SNAP=new Set(['callMarket','repoMarket','spot','fxSwaps']);                     // today's snapshot numbers → blank cell, last value as hint
+let DE={date:'',pend:{},all:{}};
+function deLoad(){try{const s=JSON.parse(localStorage.getItem(DE_KEY)||'null');if(s&&s.pend)DE.pend=s.pend;if(s&&s.date)DE.date=s.date;}catch(e){}}
+function deSave(){try{localStorage.setItem(DE_KEY,JSON.stringify({date:DE.date,pend:DE.pend}));}catch(e){}}
+function deIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function deParse(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function deEntryDate(){return deParse(DE.date)||new Date();}
+function deDateFor(root){const e=deEntryDate();if(!DE_US.has(root))return e;const d=new Date(e);do{d.setDate(d.getDate()-1);}while(!_isUSWork(d));return d;}
+function deLabelFor(root){const d=deDateFor(root);return root==='sofr'?deIso(d):(d.getDate()+' '+DE_MON[d.getMonth()]);}
+function deDateStr(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();}
+function deIsDateCol(c){return /^(date|auction|settle|settlement|auctiondate)$/i.test(c);}
+function deNumOrStr(v,likeNum){const t=String(v).trim();if(likeNum){const n=+t.replace(/[,\s]/g,'');if(t!==''&&!isNaN(n))return n;}return t;}
+function deStatus(m,c){const e=document.getElementById('de-status');if(e){e.style.color=c||'#6dd4a0';e.textContent=m;}}
+function deSnapNow(path){return DE_SNAP.has(String(path).split('.')[0]);}
+function deDateChanged(){const v=document.getElementById('de-date').value;if(v){DE.date=v;deSave();applyEdits();renderSections();}}
+// renders the gold "today" row + the caption; used by renderNode
+function deNewRow(path,cols,kind,lead){
+  const root=path.split('.')[0],pd=DE.pend[path]||{};
+  let h='<tr class="nr-row"><td class="nr-lbl">'+(lead?lead:'NEW')+'</td>';
+  cols.forEach(c=>{
+    let v=pd[c];
+    if(v==null){v='';if(kind==='series'&&c==='labels')v=deLabelFor(root);else if(kind==='rows'&&deIsDateCol(c))v=deDateStr(deEntryDate());}
+    h+='<td><input class="nr" data-np="'+escAttr(path)+'" data-nk="'+escAttr(c)+'" value="'+escAttr(v)+'" oninput="deType(this)" onkeydown="deKey(event,this)" onpaste="dePaste(event,this)"></td>';
+  });
+  return h+'<td></td></tr>';
+}
+function deType(el){const p=el.getAttribute('data-np'),k=el.getAttribute('data-nk');(DE.pend[p]=DE.pend[p]||{})[k]=el.value;deSave();deStatus('Saved ✓ '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));}
+function deShowAll(path,on){DE.all[path]=on;applyEdits();renderSections();}
+function deCap(path,total,shown,last,root,kind){
+  let st='';
+  if(kind==='series'){const lab=deLabelFor(root);st=last===lab?'<span class="okd">✓ today ('+escHtml(lab)+') already updated</span>':'<span class="stl">today ('+escHtml(lab)+') not entered yet</span>';}
+  return '<div class="tbl-cap"><span>Last update: <b style="color:#eaf2fb">'+escHtml(last==null?'—':last)+'</b> &nbsp; '+st+'</span><span>'
+    +(total>shown?'<a onclick="deShowAll(\''+path+'\',true)">Show history ('+total+' rows)</a>':(DE.all[path]&&total>1?'<a onclick="deShowAll(\''+path+'\',false)">Hide history</a>':''))+'</span></div>';
+}
+// ── commit typed "today" rows into LOADED ──
+function deCommit(){
+  if(!(typeof LOADED==='object'&&LOADED))return {n:0,keys:[]};
+  const keys=new Set();let n=0;
+  Object.keys(DE.pend).forEach(path=>{
+    const pd=DE.pend[path],node=getByPath(LOADED,path),root=path.split('.')[0];if(!node||typeof node!=='object')return;
+    if(Array.isArray(node)){
+      const cols=[...new Set(node.flatMap(o=>Object.keys(o)))];
+      const typed=cols.filter(c=>!deIsDateCol(c)&&c!=='show'&&pd[c]!=null&&String(pd[c]).trim()!=='');
+      if(!typed.length)return;
+      const o={};cols.forEach(c=>{
+        if(c==='show')o[c]=true;
+        else if(pd[c]!=null&&String(pd[c]).trim()!=='')o[c]=deNumOrStr(pd[c],node.some(r=>typeof r[c]==='number'));
+        else if(deIsDateCol(c))o[c]=deDateStr(deEntryDate());
+        else o[c]=null;});
+      node.push(o);n++;keys.add(root);delete DE.pend[path];return;
+    }
+    // series object
+    const cols=Object.keys(node).filter(k=>Array.isArray(node[k]));if(!Array.isArray(node.labels))return;
+    const typed=cols.filter(c=>c!=='labels'&&pd[c]!=null&&String(pd[c]).trim()!=='');if(!typed.length)return;
+    const lab=String(pd.labels!=null&&String(pd.labels).trim()!==''?pd.labels:deLabelFor(root)).trim();
+    let idx=node.labels.indexOf(lab);
+    if(idx<0){node.labels.push(lab);idx=node.labels.length-1;cols.forEach(c=>{if(c!=='labels'){while(node[c].length<idx)node[c].push(null);node[c].push(null);}});}
+    typed.forEach(c=>{const v=deNumOrStr(pd[c],true);while(node[c].length<=idx)node[c].push(null);node[c][idx]=v;});
+    if(root==='liquidity'&&Array.isArray(node.values)){
+      const hasNet=Array.isArray(node.net),hasTerm=Array.isArray(node.term);
+      if(hasNet&&hasTerm)for(let i=0;i<node.labels.length;i++){if(node.values[i]!=null&&node.net[i]==null){let lt=0;for(let j=i-1;j>=0;j--)if(node.term[j]!=null){lt=node.term[j];break;}if(node.term[i]==null)node.term[i]=lt;node.net[i]=+(node.values[i]+node.term[i]).toFixed(2);}}
+      const vs=node.values.filter(x=>x!=null);node.current=vs[vs.length-1];if(vs.length>1)node.previous=vs[vs.length-2];
+    }
+    if(root==='cbsl'&&Array.isArray(node.values)){const vs=node.values.filter(x=>x!=null);if(vs.length)LOADED.cbslHoldings=vs[vs.length-1];keys.add('cbslHoldings');}
+    n++;keys.add(root);delete DE.pend[path];
+  });
+  deSave();return {n,keys:[...keys]};
+}
+function deApplyAll(){
+  if(!(typeof LOADED==='object'&&LOADED)){showToast('No data loaded','err','Click “↻ Reload Published” or import your Excel first.');return null;}
+  applyEdits();const r=deCommit();renderSections();saveLocal();return r;
+}
+function deApplyOnly(){const r=deApplyAll();if(!r)return;showToast('Applied','ok',(r.n?r.n+' new row'+(r.n>1?'s':'')+' added. ':'')+'Click “Apply & Publish” to send everything to the dashboard.');}
+async function deApplyPublish(){const r=deApplyAll();if(!r)return;await publishKeys('all');deStatus('Published ✓ '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(r.n?' — '+r.n+' new row'+(r.n>1?'s':''):''),'#6dd4a0');}
+function deClear(){if(!confirm('Clear the values you typed in the gold rows (not yet applied)?'))return;DE.pend={};deSave();renderSections();deStatus('Cleared','#c8a84b');}
+// ── download every table as Excel (one sheet per section, same layout as on screen) ──
+function deExport(){
+  if(typeof XLSX==='undefined'){showToast('Excel library not loaded','err','Check your internet connection and reload the page.');return;}
+  applyEdits();const wb=XLSX.utils.book_new();const used=new Set();
+  document.querySelectorAll('#sections .sec').forEach(sec=>{
+    const title=(sec.querySelector('.st')||{}).textContent||sec.id;
+    let name=title.replace(/[\\\/\?\*\[\]:]/g,' ').replace(/\s+/g,' ').trim().slice(0,28)||'Sheet';let k=name,i=2;while(used.has(k.toLowerCase()))k=name.slice(0,25)+' '+(i++);used.add(k.toLowerCase());
+    const aoa=[];
+    sec.querySelectorAll('table.ed-tbl').forEach(t=>{
+      const head=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim()).filter((x,j,a)=>!(j===a.length-1&&x===''));if(head.length)aoa.push(head);
+      t.querySelectorAll('tbody tr').forEach(tr=>{const row=[];tr.querySelectorAll('td').forEach(td=>{const inp=td.querySelector('input,textarea');let v=inp?(inp.type==='checkbox'?(inp.checked?'TRUE':'FALSE'):inp.value):td.textContent.trim();if(inp&&v===''&&inp.placeholder)v='';if(v!==''&&!isNaN(+String(v).replace(/,/g,''))&&/^-?[\d,]*\.?\d+$/.test(String(v).trim()))v=+String(v).replace(/,/g,'');row.push(v);});
+        while(row.length&&(row[row.length-1]===''||row[row.length-1]==null))row.pop();if(row.length)aoa.push(row);});
+      aoa.push([]);
+    });
+    if(!aoa.length){sec.querySelectorAll('.ed-fields > div').forEach(d=>{const l=(d.querySelector('label')||{}).textContent,inp=d.querySelector('input');if(l&&inp)aoa.push([l,inp.value||inp.placeholder||'']);});}
+    if(aoa.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),k);
+  });
+  if(!wb.SheetNames.length){showToast('Nothing to download','err','Load your data first.');return;}
+  const d=deEntryDate(),nm='MarketData_Entry_'+deDateStr(d)+'.xlsx';XLSX.writeFile(wb,nm);deStatus('Downloaded '+nm,'#6dd4a0');
+}
+(function deInit(){
+  deLoad();if(!DE.date||(DE.date<slDateKey()&&!Object.keys(DE.pend).some(p=>Object.values(DE.pend[p]).some(v=>String(v).trim()!=='')))) DE.date=slDateKey();
+  const di=document.getElementById('de-date');if(di)di.value=DE.date;
+  // auto-save: typed cells are stored as you type; edited table cells are written into the data after a short pause
+  let _t=null;document.getElementById('sections').addEventListener('input',function(e){if(e.target.classList.contains('nr'))return;clearTimeout(_t);_t=setTimeout(function(){try{applyEdits();deStatus('Saved ✓ '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));}catch(x){}},600);});
+})();
+
+// ═══ PAGES (one section per page) + Excel-style keys ═══════════════════
+DE.page=(function(){try{return localStorage.getItem('mvs_entry_page')||''}catch(e){return ''}})();
+function dePageIds(){return SECTIONS.map(s=>s.id);}
+function dePage(id){
+  const ids=dePageIds();if(!ids.includes(id))id=ids[0];DE.page=id;try{localStorage.setItem('mvs_entry_page',id);}catch(e){}
+  document.querySelectorAll('#sections .sec').forEach(s=>{const on=s.id==='sec-'+id;s.style.display=on?'':'none';s.classList.toggle('open',on);});
+  deBuildNav();
+  const i=ids.indexOf(id),pv=document.getElementById('de-prev'),nx=document.getElementById('de-next'),ct=document.getElementById('de-pgno');
+  if(pv)pv.disabled=i<=0;if(nx)nx.disabled=i>=ids.length-1;if(ct)ct.textContent='Page '+(i+1)+' of '+ids.length;
+  const b=document.querySelector('#de-nav .pg.on');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});
+  const f=deInputs()[0];if(f&&document.activeElement===document.body){/* keep focus free */}
+}
+function deStep(d){const ids=dePageIds(),i=ids.indexOf(DE.page);dePage(ids[Math.max(0,Math.min(ids.length-1,i+d))]);window.scrollTo({top:document.getElementById('de-nav').offsetTop-10,behavior:'smooth'});}
+function deBuildNav(){
+  const host=document.getElementById('de-nav');if(!host)return;
+  const cur=SECTIONS.find(x=>x.id===DE.page)||SECTIONS[0];const groups=[...new Set(SECTIONS.map(x=>x.group))];
+  let h='<div class="pg-row">'+groups.map(g=>'<button type="button" class="pg grp'+(g===cur.group?' on':'')+'" onclick="dePage(\''+SECTIONS.find(x=>x.group===g).id+'\')">'+escHtml(g)+'</button>').join('')+'</div><div class="pg-row">';
+  SECTIONS.filter(x=>x.group===cur.group).forEach(x=>{const short=x.title.replace(/\s*\(.*$/,'').replace(/&amp;/g,'&');
+    h+='<button type="button" class="pg" data-id="'+x.id+'" onclick="dePage(\''+x.id+'\')">'+escHtml(short)+'</button>';});
+  host.innerHTML=h+'</div>';
+}
+(function(){const _rs0=renderSections;renderSections=function(){const r=_rs0.apply(this,arguments);try{deBuildNav();dePage(DE.page);}catch(e){}return r;};})();
+// ── Excel-style cell navigation: arrows, Enter, grid paste ──
+function deCellPos(el){const td=el.closest('td'),tr=td&&td.closest('tr'),tb=tr&&tr.closest('table');if(!tb)return null;
+  const rows=[...tb.querySelectorAll('tbody tr')].filter(r=>r.querySelector('input.nr,input.ed,input[data-blank]'));
+  return {tb,rows,r:rows.indexOf(tr),c:[...tr.querySelectorAll('input.nr,input.ed,input[data-blank],textarea')].indexOf(el),tr};}
+function deCellAt(p,r,c){const row=p.rows[r];if(!row)return null;const a=[...row.querySelectorAll('input.nr,input.ed,input[data-blank],textarea')].filter(x=>x.type!=='checkbox');return a[c]||null;}
+function deGo(el){if(el){el.focus();if(el.select)el.select();return true;}return false;}
+function deKey(e,el){
+  const k=e.key;if(!['Enter','ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(k))return;
+  const all=deInputs(),i=all.indexOf(el),p=deCellPos(el);
+  if(k==='ArrowLeft'||k==='ArrowRight'){
+    const atS=el.selectionStart===0&&el.selectionEnd===0,atE=el.selectionStart===el.value.length&&el.selectionEnd===el.value.length,whole=el.selectionStart===0&&el.selectionEnd===el.value.length;
+    if(k==='ArrowLeft'&&!(atS||whole))return;if(k==='ArrowRight'&&!(atE||whole))return;
+    e.preventDefault();const j=k==='ArrowLeft'?i-1:i+1;if(all[j])deGo(all[j]);return;}
+  e.preventDefault();
+  if(p){const dr=(k==='ArrowUp'||(k==='Enter'&&e.shiftKey))?-1:1;const t=deCellAt(p,p.r+dr,p.c);if(t&&deGo(t))return;
+    if(k==='Enter'&&dr===1){const nx=all[i+1];if(nx)deGo(nx);}return;}
+  const j=(k==='ArrowUp'||(k==='Enter'&&e.shiftKey))?i-1:i+1;if(all[j])deGo(all[j]);
+}
+function dePaste(e,el){
+  const t=(e.clipboardData||window.clipboardData).getData('text');if(!t||!/[\n\t]/.test(t.replace(/\r?\n$/,'')))return;
+  e.preventDefault();const lines=t.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(l=>l.split('\t'));
+  const all=deInputs(),p=deCellPos(el);let n=0;
+  lines.forEach((cells,ri)=>cells.forEach((v,ci)=>{
+    let tg=null;if(p){tg=deCellAt(p,p.r+ri,p.c+ci);if(!tg&&ci===0&&ri>0){const base=all.indexOf(el);tg=all[base+ri];}}
+    else{tg=all[all.indexOf(el)+ri+ci];}
+    if(tg&&tg.type!=='checkbox'){tg.value=v.trim();tg.dispatchEvent(new Event('input',{bubbles:true}));n++;}}));
+  deStatus('Pasted '+n+' cell'+(n===1?'':'s')+' ✓');
+}
+function deInputs(){return [...document.querySelectorAll('#sections .sec[style*="display: none"]')].length?[...document.querySelectorAll('#sections .sec:not([style*="display: none"]) input.nr, #sections .sec:not([style*="display: none"]) input[data-blank]')].filter(e=>e.offsetParent!==null):[...document.querySelectorAll('#sections input.nr, #sections input[data-blank]')];}
+
 loadPublished();
 </script>
 </body></html>
