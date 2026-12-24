@@ -2742,168 +2742,168 @@
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "09:14",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "09:36",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "09:39",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "09:39",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "09:39",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "09:46",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "09:46",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "09:53",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "09:53",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "09:53",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.25,
    "rate": 333.5,
-   "time": null,
+   "time": "09:53",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "09:53",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "10:52",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 3,
    "rate": 333.5,
-   "time": null,
+   "time": "11:34",
    "show": true
   },
   {
    "tenor": "CASH",
    "amount": 0.2,
    "rate": 333.3,
-   "time": null,
+   "time": "11:44",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.25,
    "rate": 333.5,
-   "time": null,
+   "time": "13:45",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "14:32",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "14:32",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 1,
    "rate": 333.5,
-   "time": null,
+   "time": "14:48",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "15:56",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "15:40",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "15:21",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 2,
    "rate": 333.5,
-   "time": null,
+   "time": "15:56",
    "show": true
   },
   {
    "tenor": "SPOT",
    "amount": 0.5,
    "rate": 333.5,
-   "time": null,
+   "time": "15:40",
    "show": true
   }
  ],
