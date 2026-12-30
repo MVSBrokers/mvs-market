@@ -17,21 +17,21 @@
   }
  ],
  "callMarket": {
-  "min": 8.8,
-  "max": 9.04,
+  "min": 8.9,
+  "max": 9.1,
   "wa": 9.01,
-  "vol": 21.65
+  "vol": 20.45
  },
  "repoMarket": {
-  "min": 9.1,
-  "max": 9.17,
-  "wa": 9.14,
-  "vol": 47.08
+  "min": 9.07,
+  "max": 9.14,
+  "wa": 9.1,
+  "vol": 69.74
  },
  "windows": {
   "sdf": {
-   "cur": 226.81,
-   "prev": 246.14
+   "cur": 229.69,
+   "prev": 226.81
   },
   "slf": {
    "cur": 0,
@@ -282,7 +282,8 @@
    "22 Dec",
    "24 Dec",
    "28 Dec",
-   "29 Dec"
+   "29 Dec",
+   "30 Dec"
   ],
   "values": [
    128.14,
@@ -527,10 +528,11 @@
    306.48,
    301.52,
    316.29,
-   316.41
+   316.41,
+   292.19
   ],
-  "current": 316.41,
-  "previous": 316.29,
+  "current": 292.19,
+  "previous": 316.41,
   "net": [
    128.14,
    134.48,
@@ -774,7 +776,8 @@
    336.48,
    331.52,
    347.29,
-   354.41
+   354.41,
+   350.19
   ],
   "term": [
    0,
@@ -1019,7 +1022,8 @@
    30,
    30,
    31,
-   38
+   38,
+   58
   ]
  },
  "repoOvernight": [
@@ -9597,8 +9601,8 @@
  ],
  "execSummary": {
   "usdlkr": "334.15/ 334.25",
-  "liqDir": "increased",
-  "liqDelta": 0.12
+  "liqDir": "decreased",
+  "liqDelta": 24.22
  },
  "marketNews": [
   "📰 US FEDERAL RESERVE RAISES INTEREST RATES BY 25 BASIS POINTS",
@@ -10701,21 +10705,21 @@
    "values": {
     "repoOvernight": [
      {
-      "date": "29 Dec 2026",
-      "repoOffered": 200,
+      "date": "30 Dec 2026",
+      "repoOffered": 180,
       "reverseRepoOffered": null,
-      "received": 89.6,
-      "accepted": 89.6,
-      "minRate": 8.96,
+      "received": 62.5,
+      "accepted": 62.5,
+      "minRate": 8.99,
       "maxRate": 9,
-      "waYield": 8.99,
+      "waYield": 9,
       "show": true
      }
     ],
     "repoOMO": [
      {
-      "auction": "29 Dec 2026",
-      "settlement": "29 Dec 2026",
+      "auction": "30 Dec 2026",
+      "settlement": "30 Dec 2026",
       "repoOffered": 20,
       "reverseOffered": null,
       "received": 0,
@@ -10723,21 +10727,21 @@
       "minRate": 0,
       "maxRate": 0,
       "waYield": 0,
-      "maturity": "5 Jan 2027",
+      "maturity": "6 Jan 2027",
       "tenure": 7,
       "show": true
      },
      {
-      "auction": "29 Dec 2026",
-      "settlement": "30 Dec 2026",
-      "repoOffered": 20,
+      "auction": "30 Dec 2026",
+      "settlement": "31 Dec 2026",
+      "repoOffered": 40,
       "reverseOffered": null,
-      "received": 33,
-      "accepted": 20,
-      "minRate": 9.45,
-      "maxRate": 9.48,
+      "received": 30,
+      "accepted": 30,
+      "minRate": 9.42,
+      "maxRate": 9.49,
       "waYield": 9.45,
-      "maturity": "13 Jan 2027",
+      "maturity": "14 Jan 2027",
       "tenure": 14,
       "show": true
      }
