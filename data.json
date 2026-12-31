@@ -1471,9 +1471,9 @@
  "tbills": [
   {
    "date": "30 Dec",
-   "m3": null,
-   "m6": null,
-   "m12": null,
+   "m3": 9.31,
+   "m6": 9.42,
+   "m12": 9.94,
    "show": true
   },
   {
