@@ -59,6 +59,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#060f1e;color:#d4e4f4;mi
 .msg-card-close:hover{opacity:1}
 @media (max-width:520px){.msg-card{padding:7px 8px 7px 10px}.msg-card-title{font-size:10px}.msg-card-time{font-size:9px}}
 .hdr-date{font-size:14px;color:#c8a84b;font-weight:700;margin-bottom:4px}
+
+.ny-ban{position:relative;overflow:hidden;margin:6px 0 2px;padding:7px 14px;border-radius:8px;text-align:center;font-weight:800;letter-spacing:.6px;font-size:13px;color:#1a1400;background:linear-gradient(90deg,#8a6d1c,#e8c766,#fff1b8,#e8c766,#8a6d1c);background-size:200% 100%;animation:nyShine 5s linear infinite;box-shadow:0 0 14px rgba(232,199,102,.35)}
+.ny-ban small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.3px;opacity:.8}
+@keyframes nyShine{to{background-position:-200% 0}}
+@media(max-width:600px){.ny-ban{font-size:11.5px;padding:6px 8px}}
 .hdr-live{display:inline-block;background:#1a3a1a;border:1px solid #2a5a2a;color:#6dd4a0;border-radius:12px;padding:2px 10px;font-size:10px;font-weight:700;margin-right:8px}
 .sign-out{background:transparent;color:#7fa3c8;border:1px solid #1a3050;border-radius:5px;padding:5px 10px;font-size:11px;cursor:pointer}
 .sign-out:hover{border-color:#c8a84b;color:#c8a84b}
@@ -347,6 +352,9 @@ canvas{max-width:100%!important}
       <span id="last-updated" style="font-size:10px;color:#7fa3c8;margin-right:8px"></span>
     </div>
   </div>
+
+  <!-- New Year banner: 1 January 2027 only (Sri Lanka date) -->
+  <div class="ny-ban" id="nyBan" style="display:none">🎆 HAPPY NEW YEAR <span id="nyYr"></span> 🎆<small>Wishing you a prosperous year ahead &nbsp;·&nbsp; MVS Money Brokers Limited</small></div>
 
   <!-- LIVE MARKET NEWS RIBBON -->
   <div class="ticker-wrap news-ribbon" id="tickerWrap">
@@ -2352,6 +2360,9 @@ function renderExtras(d){
   // FI — secondary yields (table)
   set('dyn-secondary',(d.bondSecondary||[]).filter(s=>s.show!==false).map((s,i)=>`<tr style="background:${i%2?'rgba(13,30,56,.4)':'transparent'}"><td style="padding:3px 10px;color:#d4e4f4;white-space:nowrap">${fmtMatDate(s.maturity)}</td><td style="padding:3px 10px;text-align:right;color:#6dd4a0;font-weight:600">${fmt2(s.bid)}</td><td style="padding:3px 10px;text-align:right;color:#4da3e8;font-weight:600">${fmt2(s.ask)}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:#5a7a9a;font-style:italic;padding:12px">Not published yet</td></tr>');
   // Announcement: auction schedules + outstanding (next auction highlighted)
+  {// Excel dates that were published as plain numbers (e.g. 46372) -> YYYY-MM-DD, so every auction / maturity card can read them
+   const ser2iso=v=>{const s=String(v==null?'':v).trim();if(/^\d{5}(\.\d+)?$/.test(s)&&+s>40000&&+s<60000){const t=new Date(Math.round((+s-25569)*864e5));return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}return v;};
+   [['billAuctions',['auction','settle']],['bondAuctions',['auction','settle']],['tbillOut',['maturity']],['tbondOut',['maturity']]].forEach(([k,fs])=>{if(Array.isArray(d[k]))d[k]=d[k].map(x=>{if(!x)return x;const y=Object.assign({},x);fs.forEach(f=>{y[f]=ser2iso(y[f]);});return y;});});}
   {const _MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
    const isoShort=s=>{s=String(s||'').trim();if(/^\d{5}(\.\d+)?$/.test(s)&&+s>40000&&+s<60000){const t=new Date(Math.round((+s-25569)*864e5));s=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}const m=String(s||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?((+m[3])+' '+_MON[+m[2]-1]+' '+m[1]):(s?escHtml(s):'—');};
    const nb=nextAuctionDate(d.billAuctions),nbo=nextAuctionDate(d.bondAuctions);
@@ -2894,6 +2905,41 @@ window.addEventListener('focus',()=>{loadData(true);});
       requestAnimationFrame(draw);}
     document.addEventListener("visibilitychange",function(){var v=!document.hidden;if(v&&!run){run=true;draw();}else run=v;});
     addEventListener("resize",size);size();cv.style.display="block";draw();
+  }catch(e){}
+})();
+</script>
+<!-- New Year fireworks + confetti: 1 January 2027 only (Sri Lanka date), never blocks clicks -->
+<canvas id="nyCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none"></canvas>
+<script>
+(function(){
+  try{
+    var sl=new Date(Date.now()+330*60000),m=sl.getUTCMonth(),d=sl.getUTCDate();
+    if(!(m===0&&d===1&&sl.getUTCFullYear()===2027))return;   // 1 January 2027 only
+    var yr=m===11?sl.getUTCFullYear()+1:sl.getUTCFullYear();
+    var b=document.getElementById("nyBan");if(b){b.style.display="block";var y=document.getElementById("nyYr");if(y)y.textContent=yr;}
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var cv=document.getElementById("nyCanvas");if(!cv||!cv.getContext)return;
+    var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),P=[],R=[],conf=[],run=true,last=0;
+    var COL=["#e8c766","#fff1b8","#ff6b6b","#6dd4a0","#7fc8ff","#ff9ad5","#ffffff"];
+    function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+    function burst(x,y){var c=COL[Math.random()*COL.length|0],c2=COL[Math.random()*COL.length|0],n=46;
+      for(var i=0;i<n;i++){var a=i/n*6.2832,v=Math.random()*2.2+1.6;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c:c2});}}
+    function launch(){R.push({x:Math.random()*W*.8+W*.1,y:H,ty:Math.random()*H*.35+H*.08,v:5+Math.random()*2});}
+    function mkConf(init){return{x:Math.random()*W,y:init?Math.random()*H:-10,w:Math.random()*5+3,h:Math.random()*3+2,v:Math.random()*1.1+.6,s:Math.random()*6.28,ws:Math.random()*.06+.02,c:COL[Math.random()*COL.length|0],o:Math.random()*.4+.5};}
+    function draw(t){
+      if(!run)return;cx.clearRect(0,0,W,H);
+      if(t-last>900){launch();last=t;}
+      for(var i=R.length-1;i>=0;i--){var r=R[i];r.y-=r.v;cx.fillStyle="#fff1b8";cx.fillRect(r.x,r.y,2,6);if(r.y<=r.ty){burst(r.x,r.y);R.splice(i,1);}}
+      for(var j=P.length-1;j>=0;j--){var p=P[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.l-=.013;if(p.l<=0){P.splice(j,1);continue;}
+        cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.9,0,6.2832);cx.fill();}
+      cx.globalAlpha=1;
+      for(var k=0;k<conf.length;k++){var f=conf[k];f.y+=f.v;f.s+=f.ws;f.x+=Math.sin(f.s)*.7;if(f.y>H+10){conf[k]=mkConf(false);continue;}
+        cx.globalAlpha=f.o;cx.fillStyle=f.c;cx.save();cx.translate(f.x,f.y);cx.rotate(f.s);cx.fillRect(-f.w/2,-f.h/2,f.w,f.h);cx.restore();}
+      cx.globalAlpha=1;requestAnimationFrame(draw);}
+    document.addEventListener("visibilitychange",function(){var v=!document.hidden;if(v&&!run){run=true;requestAnimationFrame(draw);}else run=v;});
+    addEventListener("resize",size);size();
+    var n=Math.max(25,Math.min(70,Math.round(W/22)));for(var q=0;q<n;q++)conf.push(mkConf(true));
+    cv.style.display="block";launch();requestAnimationFrame(draw);
   }catch(e){}
 })();
 </script>
