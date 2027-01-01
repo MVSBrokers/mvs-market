@@ -9798,8 +9798,8 @@
  "newsLink": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
  "billAucLink": "",
  "bondAucLink": "",
- "bondTransVolLink": "https://www.treasury.gov.lk/api/file/5fb9a156-09fd-416f-95a1-2034bac67f0a",
- "bondTransVolLinkDate": "30th December  2026",
+ "bondTransVolLink": "https://www.treasury.gov.lk/api/file/68c9606d-d7af-46a8-a3c5-240179bc3bfb",
+ "bondTransVolLinkDate": "31st December  2026",
  "hidden": {
   "tbills": true
  },
@@ -9831,22 +9831,13 @@
    "Reserve (USD Mn)"
   ]
  },
- "cutoffOverride": {
-  "Money & Repo Market": true,
-  "Money & Repo Market — Repo Auctions": true,
-  "Treasury Bill": true,
-  "Treasury Bond Yield (%)": true,
-  "USD/LKR Foreign Exchange": true,
-  "Value Dates": true,
-  "CBSL Holdings of Government Securities": true
- },
  "cutoffSnapshot": {
   "Money & Repo Market": {
    "day": "2027-01-01",
    "values": {
     "callMarket": {
      "min": 8.9,
-     "max": null,
+     "max": 9.04,
      "wa": 8.98,
      "vol": 19.5
     },
@@ -10111,7 +10102,8 @@
       "24 Dec",
       "28 Dec",
       "29 Dec",
-      "30 Dec"
+      "30 Dec",
+      "31 Dec"
      ],
      "values": [
       128.14,
@@ -10357,10 +10349,11 @@
       301.52,
       316.29,
       316.41,
-      292.19
+      292.19,
+      341.16
      ],
-     "current": 292.19,
-     "previous": 316.41,
+     "current": 341.16,
+     "previous": 292.19,
      "net": [
       128.14,
       134.48,
@@ -10605,7 +10598,8 @@
       331.52,
       347.29,
       354.41,
-      350.19
+      350.19,
+      429.16
      ],
      "term": [
       0,
@@ -10851,7 +10845,8 @@
       30,
       31,
       38,
-      58
+      58,
+      88
      ]
     }
    }
